@@ -1,0 +1,8 @@
+f 45 p 11 wall 60.0 cpu 12.1 H 84633 jobs 0 open 0 hits 0
+f 45 p 11 wall 392.14 cpu 162.09 H 4999 jobs 63597 open 0 hits 0
+f 45 p 13 wall 60.04 cpu 37.95 H 899 jobs 10847 open 1 hits 0
+f 45 p 17 wall 5.06 cpu 2.03 H 225 jobs 1174 open 0 hits 0
+f 45 p 19 wall 1.22 cpu 0.28 H 225 jobs 56 open 0 hits 0
+f 45 p 23 wall 0.06 cpu 0.02 H 225 jobs 0 open 0 hits 0
+f 45 p 13 wall 290.16 cpu 231.55 H 713 jobs 13195 open 1 hits 0
+f 45 p 13 wall 303.33 cpu 241.19 H 699 jobs 13396 open 0 hits 0

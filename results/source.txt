@@ -1,0 +1,10 @@
+PASS all five original fingerprints and the retained arithmetic definitions.
+PASS original inputs, search code, checkpoints and eight log lines.
+p=11: H at normal returns [84633, 4999]
+p=13 at 60 seconds: only w=899 open, 236533250759624/399749422542070 positions committed there.
+p=13: H at normal returns [899, 713, 699]
+p=17: H at normal returns [225]
+p=19: H at normal returns [225]
+p=23: H at normal returns [225]
+PASS all eight run summaries and both 60-second snapshots.
+This check reads records. It does not enumerate any progression.

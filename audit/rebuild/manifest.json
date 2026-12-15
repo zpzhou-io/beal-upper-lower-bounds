@@ -1,0 +1,285 @@
+{
+  "schema_version": 2,
+  "claim_id": "report-4-1-progression-counts",
+  "repository": {
+    "version": "1.15.1",
+    "commit": "unavailable"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "replay/check_records.py",
+    "--rebuild"
+  ],
+  "environment": {
+    "software": [
+      {
+        "name": "Python",
+        "version": "3.12.16"
+      },
+      {
+        "name": "NumPy",
+        "version": "2.3.5"
+      }
+    ],
+    "hardware": "Linux x86_64"
+  },
+  "mathematics": {
+    "assertion_tested": "The archived coefficients for 36 branches in each of three regimes regenerate exactly and all five lists of progressions have the recorded totals.",
+    "coefficient_domain": "Integer bounds and rounded enclosures for logarithms. See Section 3.",
+    "conventions": "Odd w in inclusive ranges, both signs of z, x positive, signed y.",
+    "inputs": [
+      "Height weights of 9 December 2026 and the archived search records."
+    ],
+    "bounds": {
+      "intervals": {
+        "11": [
+          5001,
+          815713
+        ],
+        "13": [
+          701,
+          49589
+        ],
+        "17": [
+          227,
+          3099
+        ],
+        "19": [
+          227,
+          1329
+        ],
+        "23": [
+          227,
+          379
+        ]
+      }
+    },
+    "non_claims": [
+      "No inner modular sieve or integer search is repeated here.",
+      "Does not verify the input height theorems."
+    ]
+  },
+  "randomness": {
+    "used": false,
+    "generator": "",
+    "seed": null
+  },
+  "run": {
+    "started_at": "2026-12-15T21:13:30.770022+00:00",
+    "runtime_seconds": 77.5736,
+    "status": "completed",
+    "timeout_seconds": 600,
+    "exit_status": 0
+  },
+  "execution_artifacts": [
+    "replay/SHA256SUMS",
+    "replay/archive/__init__.py",
+    "replay/archive/targets.py",
+    "replay/check_records.py",
+    "replay/coeff.py",
+    "replay/engine.py",
+    "replay/jobs.py",
+    "replay/ranges.py",
+    "replay/raw/weights-45-11.json",
+    "replay/raw/weights-45-13.json",
+    "replay/raw/weights-45-17.json",
+    "replay/records/45-11.json",
+    "replay/records/45-13.json",
+    "replay/records/45-17.json",
+    "replay/records/45-19.json",
+    "replay/records/45-23.json",
+    "replay/run.py",
+    "replay/screen.py",
+    "replay/sieve.cpp",
+    "replay/source/4.3_quartic_quintic.py",
+    "replay/source/data/4.3_quartic_quintic.json",
+    "replay/source/src/__init__.py",
+    "replay/source/src/bounds.py",
+    "replay/source/src/cubic_joint.py",
+    "replay/source/src/cubic_models.py",
+    "replay/source/src/local.py",
+    "replay/source/src/square_models.py",
+    "replay/source/src/states.py",
+    "replay/source/src/valuation_bounds.py"
+  ],
+  "input_artifacts": [
+    {
+      "path": "replay/SHA256SUMS",
+      "sha256": "0455aba0a937a3d74d9d05ff82e09e8e68ecf2cee2dda378bcba34f84b3ff5b6",
+      "sha256_after": "0455aba0a937a3d74d9d05ff82e09e8e68ecf2cee2dda378bcba34f84b3ff5b6"
+    },
+    {
+      "path": "replay/archive/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "replay/archive/targets.py",
+      "sha256": "6e02366e5c2fa7bd16937da3e9f61684c6f59ddf7da2d606cb606a692ec2080e",
+      "sha256_after": "6e02366e5c2fa7bd16937da3e9f61684c6f59ddf7da2d606cb606a692ec2080e"
+    },
+    {
+      "path": "replay/check_records.py",
+      "sha256": "6886fa9145fd00367c378afded45777abdb2585fef3dcaa1d7ac931d41497d4b",
+      "sha256_after": "6886fa9145fd00367c378afded45777abdb2585fef3dcaa1d7ac931d41497d4b"
+    },
+    {
+      "path": "replay/coeff.py",
+      "sha256": "8e1b9740990e7deeb9127a060c0954916ac03f613d3a034e32974f439e131f4e",
+      "sha256_after": "8e1b9740990e7deeb9127a060c0954916ac03f613d3a034e32974f439e131f4e"
+    },
+    {
+      "path": "replay/engine.py",
+      "sha256": "462f7041b1b74bc70d105d64383e57bfd074dba20607332df0a13a36410bb421",
+      "sha256_after": "462f7041b1b74bc70d105d64383e57bfd074dba20607332df0a13a36410bb421"
+    },
+    {
+      "path": "replay/jobs.py",
+      "sha256": "db763c1b07033aae9ed1bbc9eee8f99d8a207fc22457f33366c4f296955e5d4b",
+      "sha256_after": "db763c1b07033aae9ed1bbc9eee8f99d8a207fc22457f33366c4f296955e5d4b"
+    },
+    {
+      "path": "replay/ranges.py",
+      "sha256": "1633ac1ec57b037bffdfadfb5e7df5206419e136d5d83b103c2e58d6ce5c728c",
+      "sha256_after": "1633ac1ec57b037bffdfadfb5e7df5206419e136d5d83b103c2e58d6ce5c728c"
+    },
+    {
+      "path": "replay/raw/weights-45-11.json",
+      "sha256": "bf09a920dbb2fa9dcb0fa5f96076d0c197c18fd3a90b52a737b8d63146ca7a6a",
+      "sha256_after": "bf09a920dbb2fa9dcb0fa5f96076d0c197c18fd3a90b52a737b8d63146ca7a6a"
+    },
+    {
+      "path": "replay/raw/weights-45-13.json",
+      "sha256": "8f95b0ec72de421ab0a26c634d64a9c9a2db30b8f827ab224726cc02825b7d1e",
+      "sha256_after": "8f95b0ec72de421ab0a26c634d64a9c9a2db30b8f827ab224726cc02825b7d1e"
+    },
+    {
+      "path": "replay/raw/weights-45-17.json",
+      "sha256": "40ed9061ea62b7f6590f00b26a47e554cac34fdd1e5adbaa2058b09665b6d2fe",
+      "sha256_after": "40ed9061ea62b7f6590f00b26a47e554cac34fdd1e5adbaa2058b09665b6d2fe"
+    },
+    {
+      "path": "replay/records/45-11.json",
+      "sha256": "1c753957a64d5db243d883bc6802ded6a67c73287e1a709f99682e7ec8020cee",
+      "sha256_after": "1c753957a64d5db243d883bc6802ded6a67c73287e1a709f99682e7ec8020cee"
+    },
+    {
+      "path": "replay/records/45-13.json",
+      "sha256": "ab77540d75f4c1d2641f93d172e920f6ea8c15a001a61d4e10b25f3ec776a0e2",
+      "sha256_after": "ab77540d75f4c1d2641f93d172e920f6ea8c15a001a61d4e10b25f3ec776a0e2"
+    },
+    {
+      "path": "replay/records/45-17.json",
+      "sha256": "f4ee00bf4a13660df26839a5668fc15d89e96271b0e9ed2a13103d985fcda820",
+      "sha256_after": "f4ee00bf4a13660df26839a5668fc15d89e96271b0e9ed2a13103d985fcda820"
+    },
+    {
+      "path": "replay/records/45-19.json",
+      "sha256": "afebaaab5596ed7443ae3029683658d8b50f61abe3716b87bf49d05b6996f563",
+      "sha256_after": "afebaaab5596ed7443ae3029683658d8b50f61abe3716b87bf49d05b6996f563"
+    },
+    {
+      "path": "replay/records/45-23.json",
+      "sha256": "052fe5d9348c2eefbf4f3693398781e2586279420d6ba69a177b25e0ea6b095d",
+      "sha256_after": "052fe5d9348c2eefbf4f3693398781e2586279420d6ba69a177b25e0ea6b095d"
+    },
+    {
+      "path": "replay/run.py",
+      "sha256": "7901dbdd6b63f0da315b93abf987ab5f7091b4be23e2989ed4d446b9f38cb3af",
+      "sha256_after": "7901dbdd6b63f0da315b93abf987ab5f7091b4be23e2989ed4d446b9f38cb3af"
+    },
+    {
+      "path": "replay/screen.py",
+      "sha256": "0101351845be777c4249b2252dd4552d3b3851c1b05298be997ac930df5cd4ae",
+      "sha256_after": "0101351845be777c4249b2252dd4552d3b3851c1b05298be997ac930df5cd4ae"
+    },
+    {
+      "path": "replay/sieve.cpp",
+      "sha256": "170d6d400ed1a47c7f8a8b44345dab359f770dd9430872c5d733322b04c53092",
+      "sha256_after": "170d6d400ed1a47c7f8a8b44345dab359f770dd9430872c5d733322b04c53092"
+    },
+    {
+      "path": "replay/source/4.3_quartic_quintic.py",
+      "sha256": "b26ee287c373fa3f4ce7411d8fcb62ba1ef4303b3f7ca6996016319d5ad8beba",
+      "sha256_after": "b26ee287c373fa3f4ce7411d8fcb62ba1ef4303b3f7ca6996016319d5ad8beba"
+    },
+    {
+      "path": "replay/source/data/4.3_quartic_quintic.json",
+      "sha256": "6259dc4c0aebaf6d4b6cfc56add0d068ac58134214ff77a8ca20191ec3807c03",
+      "sha256_after": "6259dc4c0aebaf6d4b6cfc56add0d068ac58134214ff77a8ca20191ec3807c03"
+    },
+    {
+      "path": "replay/source/src/__init__.py",
+      "sha256": "c25ba80f54ee975d6aae46bd3a766a28fd6d523fb08417291bc855a76eea1d3e",
+      "sha256_after": "c25ba80f54ee975d6aae46bd3a766a28fd6d523fb08417291bc855a76eea1d3e"
+    },
+    {
+      "path": "replay/source/src/bounds.py",
+      "sha256": "8383dc59a350a2e5a58a4e12b184f00cbdf03ae2c4f671994acba13390807720",
+      "sha256_after": "8383dc59a350a2e5a58a4e12b184f00cbdf03ae2c4f671994acba13390807720"
+    },
+    {
+      "path": "replay/source/src/cubic_joint.py",
+      "sha256": "614c213a9e2b5c0fddd7f5ff36df576d09ed75b3eedd59510d87a302ca7a3eee",
+      "sha256_after": "614c213a9e2b5c0fddd7f5ff36df576d09ed75b3eedd59510d87a302ca7a3eee"
+    },
+    {
+      "path": "replay/source/src/cubic_models.py",
+      "sha256": "d577300a026b29136d18108e865547cb705b526acf5a1b9455b3785f525d5e6f",
+      "sha256_after": "d577300a026b29136d18108e865547cb705b526acf5a1b9455b3785f525d5e6f"
+    },
+    {
+      "path": "replay/source/src/local.py",
+      "sha256": "52e0df6e88c909911f53a29616d66353aaa0da3636e096ccb8b7f6fb70928cf9",
+      "sha256_after": "52e0df6e88c909911f53a29616d66353aaa0da3636e096ccb8b7f6fb70928cf9"
+    },
+    {
+      "path": "replay/source/src/square_models.py",
+      "sha256": "e4a76d817966c5246b87760cd9bdf37ca36b2f4023d221ac37be8ea76838698a",
+      "sha256_after": "e4a76d817966c5246b87760cd9bdf37ca36b2f4023d221ac37be8ea76838698a"
+    },
+    {
+      "path": "replay/source/src/states.py",
+      "sha256": "96a93e2693cdb52c3bfb651416a3f5bb9b24f48007d98d794d572fff71d68908",
+      "sha256_after": "96a93e2693cdb52c3bfb651416a3f5bb9b24f48007d98d794d572fff71d68908"
+    },
+    {
+      "path": "replay/source/src/valuation_bounds.py",
+      "sha256": "dd0fcc5da678cf14b92b173be09b3ac975ad1f0600001e0457cf3304dae77b95",
+      "sha256_after": "dd0fcc5da678cf14b92b173be09b3ac975ad1f0600001e0457cf3304dae77b95"
+    }
+  ],
+  "output_directory": "audit/rebuild",
+  "declared_results": [],
+  "outputs": [
+    {
+      "path": "audit/rebuild/stdout.txt",
+      "sha256": "be5a8706dc7ba5898974c19a8aa35f49022bd17929a246afa9fd3eaa90d11196",
+      "kind": "log"
+    },
+    {
+      "path": "audit/rebuild/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "log"
+    }
+  ],
+  "checks": [
+    {
+      "check": "all input hashes unchanged",
+      "passed": true
+    },
+    {
+      "check": "process exited successfully",
+      "passed": true
+    },
+    {
+      "check": "all five ordered progression digests match the earlier reconstruction",
+      "passed": true
+    }
+  ],
+  "result": "All 108 weight rows and all five lists of progressions agree with the earlier reconstruction.",
+  "residual_risks": [
+    "This reconstruction takes the height inequalities as inputs. The integer searches have separate records."
+  ]
+}

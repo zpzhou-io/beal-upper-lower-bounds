@@ -1,0 +1,74 @@
+{
+  "description": "Selected public GitHub fields, with Beijing time calculated from UTC. Activity endpoints may change as new events arrive.",
+  "records": [
+    {
+      "repository": "openai/math",
+      "source": "https://api.github.com/repos/openai/math/commits/b114a055eff859a44125453ac48797b1e16702db",
+      "time_field": "commit.committer.date",
+      "utc": "2026-12-15T07:37:17Z",
+      "beijing": "2026-12-15T15:37:17+08:00",
+      "sha": "b114a055eff859a44125453ac48797b1e16702db"
+    },
+    {
+      "repository": "openai/math",
+      "source": "https://api.github.com/repos/openai/math/activity?ref=refs%2Fheads%2Fcodex%2Fupdate-12-14&activity_type=branch_creation",
+      "time_field": "timestamp",
+      "utc": "2026-12-15T07:43:28Z",
+      "beijing": "2026-12-15T15:43:28+08:00",
+      "id": 54781698618,
+      "activity_type": "branch_creation",
+      "ref": "refs/heads/codex/update-12-14",
+      "after": "b114a055eff859a44125453ac48797b1e16702db"
+    },
+    {
+      "repository": "openai/math",
+      "source": "https://api.github.com/repos/openai/math/commits/d8a83e95f2784780115951f4e26343f0de305676",
+      "time_field": "commit.committer.date",
+      "utc": "2026-12-15T07:46:08Z",
+      "beijing": "2026-12-15T15:46:08+08:00",
+      "sha": "d8a83e95f2784780115951f4e26343f0de305676"
+    },
+    {
+      "repository": "openai/math",
+      "source": "https://api.github.com/repos/openai/math/activity",
+      "time_field": "timestamp",
+      "utc": "2026-12-15T07:46:08Z",
+      "beijing": "2026-12-15T15:46:08+08:00",
+      "id": 54782014170,
+      "activity_type": "pr_merge",
+      "ref": "refs/heads/main",
+      "after": "d8a83e95f2784780115951f4e26343f0de305676"
+    },
+    {
+      "repository": "openai/math",
+      "source": "https://api.github.com/repos/openai/math/pulls/9",
+      "time_field": "merged_at",
+      "utc": "2026-12-15T07:46:09Z",
+      "beijing": "2026-12-15T15:46:09+08:00",
+      "number": 9,
+      "merge_commit_sha": "d8a83e95f2784780115951f4e26343f0de305676"
+    },
+    {
+      "repository": "zpzhou-io/fermat-2-3-13",
+      "source": "https://api.github.com/repos/zpzhou-io/fermat-2-3-13/activity",
+      "time_field": "timestamp",
+      "utc": "2026-12-15T17:43:27Z",
+      "beijing": "2026-12-16T01:43:27+08:00",
+      "id": 54865843920,
+      "activity_type": "branch_creation",
+      "ref": "refs/heads/master",
+      "after": "63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6"
+    },
+    {
+      "repository": "zpzhou-io/fermat-odd-part-bounds",
+      "source": "https://api.github.com/repos/zpzhou-io/fermat-odd-part-bounds/activity",
+      "time_field": "timestamp",
+      "utc": "2026-12-15T19:02:46Z",
+      "beijing": "2026-12-16T03:02:46+08:00",
+      "id": 54876931860,
+      "activity_type": "branch_creation",
+      "ref": "refs/heads/master",
+      "after": "a4c658df63935e236bf76c70027b8436319ff50d"
+    }
+  ]
+}

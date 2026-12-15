@@ -1,0 +1,4 @@
+Integer roots, 230 sets of dyadic roots and 146 planted solutions passed.
+p=11: kept 65755, unsupported valuations 552, negative in all nine orderings 339050.
+p=13: kept 6284, unsupported valuations 89, negative in all nine orderings 18072.
+PASS ranges. The inner progressions were not searched.

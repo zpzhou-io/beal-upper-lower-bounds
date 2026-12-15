@@ -1,0 +1,9 @@
+PASS  Polynomial identities, discriminants, and multiplicative orders
+Characteristic polynomials in ascending order
+delta (16075451281734009, 1674614305784376, 131025067599636, 4388013600264, 76379886450, -653951424, 1781444, -2256, 1)
+(delta - u^2)/8 (73310444181724404270, 8466812516709421180, 123385488913794240, -5832290054315480, 220672965382100, -548739552452, 6270554276, 1499498, 1)
+PASS  Integrality, positivity, norm, valuation and reductions
+3 degrees (1, 1, 6) selected (6,) eta []
+11 degrees (1, 1, 2, 4) selected (1, 1) eta [7]
+197 degrees (1, 1, 1, 1, 2, 2) selected (2, 2) eta [177]
+PASS local checks. Character products at 11 and 197 are -1 and +1.

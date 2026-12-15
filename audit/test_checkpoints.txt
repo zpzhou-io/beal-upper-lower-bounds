@@ -1,0 +1,9 @@
+.f 45 p 23 wall 0.03 cpu 0.0 H 225 jobs 1 open 0 hits 0
+.f 45 p 23 wall 0.02 cpu 0.0 H 379 jobs 1 open 0 hits 1
+.f 45 p 23 wall 0.01 cpu 0.0 H 225 jobs 1 open 0 hits 0
+.f 45 p 23 wall 0.01 cpu 0.0 H 225 jobs 1 open 0 hits 0
+.
+----------------------------------------------------------------------
+Ran 5 tests in 0.129s
+
+OK

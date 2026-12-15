@@ -1,0 +1,25 @@
+126 prime cases. The bounds and local restrictions exclude 121. The other five use completed searches.
+5 intervals. 431718 odd-part pairs by comparison; 431868 in the five recorded ranges.
+This step checks the comparison arithmetic. Use run.py records to check the five completed intervals.
+PASS comparison: all 126 rows agree.
+Verified 27 file hashes.
+p=11  odd [5001,815713]  H=4999  jobs=63597  exact=110002  hits=0  open=0
+p=13  odd [701,49589]  H=699  jobs=13396  exact=18794  hits=0  open=0
+p=17  odd [227,3099]  H=225  jobs=1174  exact=1294  hits=0  open=0
+p=19  odd [227,1329]  H=225  jobs=56  exact=163  hits=0  open=0
+p=23  odd [227,379]  H=225  jobs=0  exact=0  hits=0  open=0
+Archived records match their file hashes and saved fingerprints.
+Use check_history.py --source with the original archive to recalculate those fingerprints.
+This record check does not repeat the integer searches.
+p=11: H at normal returns [84633, 4999]
+p=13 at 60 seconds: only w=899 open, 236533250759624/399749422542070 positions committed there.
+p=13: H at normal returns [899, 713, 699]
+p=17: H at normal returns [225]
+p=19: H at normal returns [225]
+p=23: H at normal returns [225]
+PASS all eight run summaries and both 60-second snapshots.
+This check reads records. It does not enumerate any progression.
+PASS: all five rerun records match the original intervals and counts.
+Each interval is complete, with no hits. This check only reads saved data.
+PASS records: all five required intervals lie in the recorded intervals.
+PASS history: eight summaries.

@@ -1,0 +1,24 @@
+Verified 27 file hashes.
+p=11  odd [5001,815713]  H=4999  jobs=63597  exact=110002  hits=0  open=0
+p=13  odd [701,49589]  H=699  jobs=13396  exact=18794  hits=0  open=0
+p=17  odd [227,3099]  H=225  jobs=1174  exact=1294  hits=0  open=0
+p=19  odd [227,1329]  H=225  jobs=56  exact=163  hits=0  open=0
+p=23  odd [227,379]  H=225  jobs=0  exact=0  hits=0  open=0
+Archived records match their file hashes and saved fingerprints.
+Use check_history.py --source with the original archive to recalculate those fingerprints.
+This record check does not repeat the integer searches.
+p=11: 36 weight rows agree.
+p=13: 36 weight rows agree.
+p=17 and higher: 36 weight rows agree.
+p=11  reconstructed job list SHA-256=beeab2ac672d9ad47489c5bcd6ee29e3bd8a7ae39b2616edbd28f20c85decfab
+p=11  odd parts with jobs=3691  jobs=63597  positions=1779829575426801
+p=13  reconstructed job list SHA-256=25d1c484c2753f98718a3277a4f5f9fdb8d6dd91e54eeb8cf01c47a5b81cfb26
+p=13  required range [1001,49589]  odd parts, jobs, positions: 693 9822 87566867869240
+p=13  odd parts with jobs=841  jobs=13396  positions=3541309955835363
+p=17  reconstructed job list SHA-256=6271b9df8e76ab0322c0d2020b38203755001e4373d7abbfa00698efc4bdd3a5
+p=17  odd parts with jobs=96  jobs=1174  positions=18018718183000
+p=19  reconstructed job list SHA-256=defdf6300283320f78adc7d71983f3f7189aa2a1d56bd6021b4e9884608de0e8
+p=19  odd parts with jobs=9  jobs=56  positions=1888972012
+p=23  reconstructed job list SHA-256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+p=23  odd parts with jobs=0  jobs=0  positions=0
+All 108 rows and the five job-list totals agree. No inner sieve was run.

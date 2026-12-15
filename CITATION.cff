@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these computations, please cite the accompanying report."
+type: software
+title: "beal-upper-lower-bounds: Computational supplement"
+authors:
+  - family-names: Zhou
+    given-names: Zhong-Peng
+    email: zhouzhongpeng@westlake.edu.cn
+version: "1.15.1"
+license: MIT
+preferred-citation:
+  type: unpublished
+  title: "An approach to Beal's conjecture via upper and lower bounds for generalized Fermat equations"
+  authors:
+    - family-names: Zhou
+      given-names: Zhong-Peng
+  year: 2026
+  version: "1.15"

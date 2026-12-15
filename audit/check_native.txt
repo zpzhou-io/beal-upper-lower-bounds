@@ -1,0 +1,3 @@
+PASS 80 signed residue comparisons at all five exponents.
+PASS 72 planted endpoints on both axes, including b=46.
+PASS buffer splitting, zero residues, 64-bit length and error propagation.

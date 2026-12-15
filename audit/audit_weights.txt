@@ -1,0 +1,7 @@
+Maximum bounds, rounded up: 217.72165 149.72110 455.95064 844.27686
+PASS p =11, preliminary bounds (227, 150), 36 rows, including every state at 521.
+Maximum bounds, rounded up: 220.11510 140.54425 433.69608 844.27686
+PASS p =13, preliminary bounds (232, 141), 36 rows, including every state at 521.
+Maximum bounds, rounded up: 222.51189 136.65983 427.45086 847.24872
+PASS p >=17, preliminary bounds (234, 137), 36 rows, including every state at 521.
+PASS: all 108 rows agree. No integer search was run.

@@ -1,0 +1,17 @@
+Local progress in replay/work/clean
+p=11  lower endpoint 5001  workers 7
+f 45 p 11 wall 89.89 cpu 206.64 H 4999 jobs 63597 open 0 hits 0
+p=11  odd [5001,815713] COMPLETE  H=4999  jobs=63597  exact=110002  hits=0
+p=13  lower endpoint 701  workers 7
+f 45 p 13 wall 49.67 cpu 299.67 H 699 jobs 13396 open 0 hits 0
+p=13  odd [701,49589] COMPLETE  H=699  jobs=13396  exact=18794  hits=0
+p=17  lower endpoint 227  workers 7
+f 45 p 17 wall 1.05 cpu 2.12 H 225 jobs 1174 open 0 hits 0
+p=17  odd [227,3099] COMPLETE  H=225  jobs=1174  exact=1294  hits=0
+p=19  lower endpoint 227  workers 7
+f 45 p 19 wall 0.23 cpu 0.23 H 225 jobs 56 open 0 hits 0
+p=19  odd [227,1329] COMPLETE  H=225  jobs=56  exact=163  hits=0
+p=23  lower endpoint 227  workers 7
+f 45 p 23 wall 0.04 cpu 0.04 H 225 jobs 0 open 0 hits 0
+p=23  odd [227,379] COMPLETE  H=225  jobs=0  exact=0  hits=0
+Complete local intervals: 5/5
