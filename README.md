@@ -2,51 +2,59 @@
 
 [Report (PDF)](beal-upper-lower-bounds.pdf) · [LaTeX source](paper/main.tex) · [Computational checks](CHECKS.md) · [Research history](#research-history) · [First release (v0.1.0)](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0)
 
-**This report combines my earlier work with results of other authors to give a proposed proof of Beal’s conjecture.** The reduction in [arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2) uses a result from [arXiv:2503.14510v2](https://arxiv.org/abs/2503.14510v2) and leaves four families of equations. I compare the upper bounds for these families with [lower bounds for the odd part of the last base](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf). After applying local restrictions, only five intervals require a search. The remaining argument concerns two equations with exponent seven.
+**This report combines my earlier work with results of other authors to give a proposed proof of Beal’s conjecture.** Any counterexample would give a solution in one of four families with a prime exponent $p\ge7$. For $p\ge11$, I combine upper bounds on the bases with lower bounds on the odd part of $z$ to exclude all four families under the assumptions below. For $p=7$, two equations require separate arguments.
 
-**Work in progress.** The upper bounds depend on inter-universal Teichmüller theory (IUT). I have completed all five searches and rerun them from scratch. My independent review is still in progress. In particular, I have yet to verify the degree-seven and degree-eight number field enumerations used in the last step.
+**Work in progress.** The bounds on exponents, valuations and heights depend on inter-universal Teichmüller theory (IUT). My independent review is ongoing. In particular, I have yet to verify the degree-seven and degree-eight field enumerations used in the final two cases.
+
+## From a counterexample to four families
+
+For the equation $x^r+y^s=z^n$, the triple $(r,s,n)$ is the *signature*. A solution is *primitive* if $\gcd(x,y,z)=1$ and *nontrivial* if $xyz\ne0$. Beal’s conjecture asserts that there are no primitive solutions in positive integers when $r,s,n\ge3$.
+
+[Theorem 1.2(2) of arXiv:2510.05448v2](https://arxiv.org/pdf/2510.05448v2#page=3) reduces Beal’s conjecture to four families of signatures. Choosing divisors of the exponents before applying the theorem lets us take the last exponent to be a prime $p\ge7$. After reordering the terms and adjusting signs, any counterexample would yield a nontrivial primitive integer solution of $x^r+y^s=z^p$ with signature
+
+$$
+(3,4,p),\qquad (3,5,p),\qquad (3,7,p),\qquad (4,5,p).
+$$
+
+## How the four families are treated
+
+### Combining upper and lower bounds for $p\ge11$
+
+**A lower bound on the odd part of $z$ can also give an upper bound on the odd part of $y$.** This reduces the number of pairs $(y,z)$ we need to consider.
+
+Write $y=2^b t$ and $|z|=2^a w$, where $t$ is odd and $w$ is positive and odd. In [arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2), I obtained bounds on the exponent $p$ and on the powers of primes dividing the bases. That work also gives upper bounds on weighted sums of the logarithms of the two odd parts. With $A,B>0$, a lower bound $w\ge L$ then gives
+
+$$
+A\log |t|+B\log w<C
+\quad\Longrightarrow\quad
+|t|<e^{C/A}w^{-B/A}\le e^{C/A}L^{-B/A}.
+$$
+
+In [my work on odd parts](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf), I obtained such lower bounds independently of the height estimates. If $L$ exceeds the largest possible $w$, the signature is excluded. Even when the bounds overlap, excluding $w<L$ removes precisely those values of $w$ for which the joint estimate allows the widest range of $t$.
+
+For $(4,5,11)$, [Corollary 4.3](https://arxiv.org/pdf/2510.05448v2#page=18) gives $5\log |t|+33\log w<455.96$, while [Theorem 7.12](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf#page=65) gives $w\ge5\,001$. The upper bound on $|t|$ from this inequality is proportional to $w^{-33/5}$. At $w=5\,001$ it is nearly four million times as large as at $w=50\,001$.
+
+Applying the bounds across all four families leaves only $(4,5,p)$ for $p=11,13,17,19,23$. For each remaining $w$, I use its prime factorization and the local inequalities from my earlier work to sharpen the bound on $|t|$ or rule out that $w$. The valuation bounds also restrict $a$ and $b$. The resulting [finite searches](CHECKS.md) yield no solutions.
+
+### The prime $p=7$
+
+[Section 8.3 of arXiv:2510.05448v2](https://arxiv.org/pdf/2510.05448v2#page=28) excludes $(3,7,7)$ because two exponents cannot both be divisible by seven. For $(3,4,7)$, writing $y^4=(y^2)^2$ would give a solution of signature $(2,3,7)$ with a square first coordinate. No such solution with nonzero bases occurs in the [classification by Poonen, Schaefer and Stoll](https://arxiv.org/abs/math/0508174).
+
+This leaves two equations.
+
+- **$x^3+y^5=z^7$.** [Chocian’s Theorem 1.1](https://arxiv.org/abs/2609.26996v1) excludes nontrivial primitive solutions. Its proof uses the enumeration of degree-seven fields in [Putz’s thesis](https://research.vu.nl/ws/portalfiles/portal/367784086/Thesis_CasperPutz.pdf), Theorem 3.50.
+- **$x^4+y^5=z^7$.** Writing $(X,Y,Z)=(y,x^2,z)$ gives $X^5+Y^2=Z^7$ with $Y$ a square. I use Putz’s Theorem 4.33 only for square $Y$. This classification relies on degree-eight field enumerations and would force the associated algebra to be isomorphic to a particular field $L_8$. In Appendix A, I use the square condition and Hilbert reciprocity to rule out this field.
 
 ## How the results fit together
-
-Beal’s conjecture says that if $a^r+b^s=c^t$ with positive integers $a,b,c$ and integers $r,s,t\ge3$, then some prime divides all three bases. A counterexample would therefore give a *primitive* solution, with $\gcd(a,b,c)=1$. The triple of exponents is called the *signature*.
 
 | Source | Role in the argument | Code |
 | --- | --- | --- |
 | [arXiv:2503.14510v2](https://arxiv.org/abs/2503.14510v2) | [Corollary 4.4](https://arxiv.org/pdf/2503.14510v2#page=31) excludes nontrivial primitive solutions of signature $(3,3,n)$ for $n\ge3$. It follows that at most one exponent in a counterexample can be divisible by three. | [iut-diophantine-1](https://github.com/zpzhou-io/iut-diophantine-1) |
-| [arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2) | [Theorem 1.2(2)](https://arxiv.org/pdf/2510.05448v2#page=3) and [§8.3](https://arxiv.org/pdf/2510.05448v2#page=28) reduce a counterexample to four families. The exponent, height and valuation bounds limit the possible solutions in each family. | [iut-diophantine-2](https://github.com/zpzhou-io/iut-diophantine-2) |
-| [Lower bounds for the odd part](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf) | The lower bounds cover five signatures, including all four needed here. Their proofs are independent of the height estimates used for the upper bounds. | [Version 14.11](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d) |
-| [This report](beal-upper-lower-bounds.pdf) | I compare the bounds, search every remaining interval and combine the resulting exclusions with the two arguments at exponent seven. | [Checks and searches](CHECKS.md) |
-
-### From a counterexample to four families
-
-Suppose there is a counterexample. By replacing exponents with suitable divisors and reordering the terms, we obtain a primitive solution of $x^r+y^s=z^n$ in nonzero integers. By [Theorem 1.2(2) of arXiv:2510.05448v2](https://arxiv.org/pdf/2510.05448v2#page=3), it suffices to consider the four signatures
-
-$$
-(3,4,n),\quad (3,5,n),\quad (3,7,n),\quad (4,5,n),\qquad n\ge7.
-$$
-
-Here $n$ may be composite. The proof splits according to its prime divisors.
-
-### If a prime $p\ge11$ divides $n$
-
-Set $Z=z^{n/p}$, so $x^r+y^s=Z^p$. In the factorization $|Z|=2^a w$, the positive odd integer $w$ is the odd part of the new base. The [height estimates](https://arxiv.org/abs/2510.05448v2) give an upper bound on $w$, and the [odd-part estimates](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf) give a lower bound on the same $w$. If the lower bound exceeds the upper bound, no solution is possible.
-
-Of the [126 cases](prime_comparison.csv) allowed by the exponent bounds, **98** have incompatible bounds on $w$. Valuation restrictions exclude **23** more. All **five** remaining cases have signature $(4,5,p)$, with $p=11,13,17,19,23$.
-
-For example, when $p=11$, [Theorem 7.12](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf#page=65) gives $w\ge5\,001$ and the height estimate gives $w\le815\,713$. The [search record](replay/records/45-11.json) covers every odd integer in this interval for both signs of $Z$. Across [all five searches](replay/records/README.md), the program performed 130,253 exact tests and found no solutions. The [reruns](results/fresh/) reproduced the counts.
-
-This proves the exclusion for $p\ge11$ under the stated bounds, including the local inequalities for $(4,5,p)$ (Theorem 4.2).
+| [arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2) | [Theorem 1.2(2)](https://arxiv.org/pdf/2510.05448v2#page=3) and [§8.3](https://arxiv.org/pdf/2510.05448v2#page=28) reduce a counterexample to four families. This work uses the exclusion of $(3,3,n)$ above and gives exponent and valuation bounds as well as joint height bounds on the bases. | [iut-diophantine-2](https://github.com/zpzhou-io/iut-diophantine-2) |
+| [Lower bounds for the odd part](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf) | This manuscript establishes lower bounds for the odd part of $z$ in five families, including the four above, independently of the height estimates. | [Version 14.11](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d) |
+| [This report](beal-upper-lower-bounds.pdf) | I combine the bounds to exclude signatures or restrict the possible pairs $(y,z)$ for $p\ge11$. For $p=7$, I reduce the problem to two equations and use Hilbert reciprocity for $(4,5,7)$. | [Computational checks](CHECKS.md) |
 
 My [classification of nontrivial primitive solutions of $x^2+y^3=z^{13}$](https://github.com/zpzhou-io/fermat-2-3-13/blob/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6/paper/fermat-2-3-13.pdf) gives an alternative argument for $(3,4,13)$ by writing $y^4=(y^2)^2$. The comparison already covers this case, so the proof does not require the classification or its [code](https://github.com/zpzhou-io/fermat-2-3-13/tree/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6).
-
-### If every prime divisor of $n$ is at most seven
-
-In this case $n\ge7$ has a divisor in $\{3,4,5,7\}$. The divisibility restrictions in [§8.3 of arXiv:2510.05448v2](https://arxiv.org/pdf/2510.05448v2#page=28) ensure that choosing such a divisor gives three distinct exponents from this set. [Siksek and Stoll](https://arxiv.org/abs/1103.1979) exclude $(3,4,5)$. For $(3,4,7)$, writing $y^4=(y^2)^2$ gives a solution of signature $(2,3,7)$. But in the [list of solutions by Poonen, Schaefer and Stoll](https://arxiv.org/abs/math/0508174) with nonzero bases, none of the possible first coordinates is a square. Proposition 5.1 thus leaves two equations.
-
-- **$x^3+y^5=z^7$.** [Chocian, Theorem 1.1](https://arxiv.org/abs/2609.26996v1) excludes primitive solutions with all three bases nonzero. His proof uses the degree-seven field enumeration in [Putz’s thesis](https://research.vu.nl/ws/portalfiles/portal/367784086/Thesis_CasperPutz.pdf), Theorem 3.50.
-- **$x^4+y^5=z^7$.** Set $(X,Y,Z)=(y,x^2,z)$. Then $X^5+Y^2=Z^7$ and $Y$ is a square. I use Putz’s Theorem 4.33 only for square $Y$. The classification relies on degree-eight field enumerations and would force the associated algebra to be isomorphic to a specific field $L_8$. Proposition 5.2 and Appendix A of this report use the square condition and Hilbert reciprocity to rule out precisely that field.
-
-Thus, under the stated hypotheses and the cited results, neither equation can supply a counterexample to Beal’s conjecture. The reduction to the two equations and the argument in Appendix A are independent of the field enumerations. The theorem and proposition numbers refer to [the report as first released](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf).
 
 ## Check the calculations
 
@@ -58,7 +66,7 @@ python -B run.py all
 python -B paper/check_octic.py
 ```
 
-The commands check the archived files, the [126 comparisons](2_prime_comparison.ipynb), the [five search records](4_search_records.ipynb) and the arithmetic in Appendix A. They take the cited theorems as inputs. To repeat the integer searches, use [the replay instructions](replay/README.md). The [verification guide](CHECKS.md) explains what each command checks.
+These commands check the archived files, the [comparison of bounds](2_prime_comparison.ipynb), the [search records](4_search_records.ipynb) and the arithmetic in Appendix A. They take the cited theorems as inputs. See the [verification guide](CHECKS.md) for details and the [replay instructions](replay/README.md) to repeat the searches.
 
 ## Research history
 
