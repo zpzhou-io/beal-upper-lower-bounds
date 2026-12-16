@@ -6,15 +6,21 @@ For prime exponents at least 11, the comparison and local restrictions must leav
 
 ## Quick checks
 
-Use Python 3.10 or later with assertions enabled. Run each command from the repository root. The three commands use only the standard library and leave the saved results untouched.
+Run this command from the repository root with Python 3.10 or later and assertions enabled. It uses only the standard library.
 
-| Command | What it checks |
-| --- | --- |
-| `python -B run.py integrity` | Verifies two historical PDFs, the original run log and the search manifest, then the 27 files in that manifest. |
-| `python -B run.py all` | Recomputes [all 126 comparisons](check_bounds.py), checks coverage of the five required intervals and compares the original records with the [saved rerun](results/fresh/). It reads saved search results without repeating the sieve. |
-| `python -B paper/check_octic.py` | Checks the arithmetic used in the Hilbert reciprocity argument for the specific degree-eight field in Appendix A. |
+```sh
+python -B run.py all
+```
 
-The individual commands `python -B run.py comparison` and `python -B run.py records` run the two parts of `all` separately. The [saved output](results/records.txt) shows the expected counts.
+It performs three checks.
+
+1. Recompute the [126 comparisons](check_bounds.py) and compare the entries with the published table.
+2. Check that both the [original results](replay/records/) and the [saved rerun](results/fresh/) cover all five required intervals. Check their endpoints, completion status and counts, including the absence of unfinished jobs and hits.
+3. Verify the [arithmetic in Appendix A](paper/check_octic.py) for the specific degree-eight field.
+
+This command reads saved results. It does not rerun the sieve or authenticate the files. Historical drafts, logs and checksum lists are unnecessary for this check. To test the implementation or reproduce the searches, see [the instructions below](#checking-the-implementation-and-repeating-the-search).
+
+To run the numerical comparisons or the Appendix A calculations separately, use `python -B run.py comparison` or `python -B paper/check_octic.py`.
 
 ## Which intervals were searched?
 
@@ -40,10 +46,21 @@ The following commands require NumPy and a 64-bit C++17 compiler. See the [platf
 
 The saved rerun used empty checkpoints, the archived inputs, the distributed search code and a freshly compiled C++ sieve.
 
-## What the checksums cover
+## Optional archive checks
+
+Run these separately if you want to verify the archived material.
+
+| Command | Scope |
+| --- | --- |
+| `python -B run.py integrity` | Compare the two historical PDFs, the run log, the search manifest and its 27 listed files with their SHA-256 checksums. |
+| `python -B run.py records` | Check the saved results, the eight run summaries, the archived input hashes and the link between the rerun records and the replay code. |
+
+A checksum mismatch means a file differs from the copy used to prepare the manifest. Even a change to whitespace can cause this. Check the named file against the corresponding archive before drawing conclusions about the computations. The replay tools retain their input and checkpoint checks.
+
+### What the checksums cover
 
 The [root list](SHA256SUMS) covers the two historical drafts, [run log](replay/history.txt) and [search manifest](replay/SHA256SUMS). The latter lists the archived search code, inputs and five original records. Edits to the report, its LaTeX source, the documentation and the notebooks require no checksum updates.
 
 The [first release](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0) includes the [original 84 checksums](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/SHA256SUMS). The [report digests](results/report-sha256.txt) identify the PDF, LaTeX source and Appendix A script in that release.
 
-The distributed [targets module](replay/archive/targets.py) retains the upper-bound constants and arithmetic functions used in the original runs. Removing unused planning routines changed its fingerprint. The record check verifies the archived identifiers and recomputes the new identifiers from the distributed source. With the original working archive, `python -B replay/check_history.py --source PATH/odd-budget-kit.zip` also recomputes the historical identifiers and compares the arithmetic definitions. See the [saved comparison](results/source.txt).
+The distributed [targets module](replay/archive/targets.py) retains the upper-bound constants and arithmetic functions used in the original runs. Removing unused planning routines changed its fingerprint. The optional `records` command verifies the archived identifiers and recomputes the new identifiers from the distributed source. With the original working archive, `python -B replay/check_history.py --source PATH/odd-budget-kit.zip` also recomputes the historical identifiers and compares the arithmetic definitions. See the [saved comparison](results/source.txt).

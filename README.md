@@ -45,6 +45,8 @@ This leaves two equations.
 - **$x^3+y^5=z^7$.** [Chocian’s Theorem 1.1](https://arxiv.org/abs/2609.26996v1) excludes nontrivial primitive solutions. Its proof uses the enumeration of degree-seven fields in [Putz’s thesis](https://research.vu.nl/ws/portalfiles/portal/367784086/Thesis_CasperPutz.pdf), Theorem 3.50.
 - **$x^4+y^5=z^7$.** Writing $(X,Y,Z)=(y,x^2,z)$ gives $X^5+Y^2=Z^7$ with $Y$ a square. I use Putz’s Theorem 4.33 only for square $Y$. This classification relies on degree-eight field enumerations and would force the associated algebra to be isomorphic to a particular field $L_8$. In Appendix A, I use the square condition and Hilbert reciprocity to rule out this field.
 
+Neither the reduction to these two equations nor the argument in Appendix A uses Putz’s field enumerations.
+
 ## How the results fit together
 
 | Source | Role in the argument | Code |
@@ -58,15 +60,15 @@ My [classification of nontrivial primitive solutions of $x^2+y^3=z^{13}$](https:
 
 ## Check the calculations
 
-For a quick check, run these commands from the repository root with Python 3.10 or later. They use only the standard library.
+From the repository root, run the following command with Python 3.10 or later. It uses only the standard library.
 
 ```sh
-python -B run.py integrity
 python -B run.py all
-python -B paper/check_octic.py
 ```
 
-These commands check the archived files, the [comparison of bounds](2_prime_comparison.ipynb), the [search records](4_search_records.ipynb) and the arithmetic in Appendix A. They take the cited theorems as inputs. See the [verification guide](CHECKS.md) for details and the [replay instructions](replay/README.md) to repeat the searches.
+This command recomputes the [126 comparisons of bounds](2_prime_comparison.ipynb), checks the coverage and counts in both sets of [saved search results](4_search_records.ipynb) and verifies the arithmetic in Appendix A. It does not rerun the searches.
+
+See the [verification guide](CHECKS.md) for implementation tests and the [replay instructions](replay/README.md) to repeat the searches.
 
 ## Research history
 
