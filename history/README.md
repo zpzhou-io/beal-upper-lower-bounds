@@ -50,7 +50,7 @@ The 39-page draft describes Sections 3 and 4 as outlines. The designation *v1* f
 
 The timeline uses the embedded [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161.html) times, dropping fractional seconds. Each token refers to the corresponding content signature. The C2PA creation action is a separate assertion by the generating service. Neither time dates the start of the research or the completion of a proof.
 
-- **File integrity.** From the repository root, `python -B run.py integrity` checks the complete files against [SHA256SUMS](../SHA256SUMS). For the two historical PDFs, the hashes include the embedded credentials. This command checks file hashes only.
+- **File integrity.** From the repository root, `python -B run.py integrity` checks the two historical PDFs, including their embedded credentials, against the [archive checksums](../SHA256SUMS). It also checks the run log and the files listed in the [search manifest](../replay/SHA256SUMS). This command checks file hashes only.
 - **Content signature.** The credentials in the two historical PDFs identify OpenAI Media Service. The PS256 signatures, the three assertion digests in each credential and the PDF data hashes verified. The signed ranges include every page content stream and exclude the credential itself. The signing chains verified against SSL.com C2PA RSA Root CA 2025 from the [C2PA signing list](https://github.com/c2pa-org/conformance-public/blob/main/trust-list/C2PA-TRUST-LIST.json), sequence 8.
 - **Timestamp trust.** Each RFC 3161 token matches the corresponding C2PA content signature. The token signature verifies when the OpenAI TSA Root CA supplied with the token is explicitly trusted. I could not establish a chain to the [public C2PA TSA Trust List](https://github.com/c2pa-org/conformance-public/blob/main/trust-list/C2PA-TSA-TRUST-LIST.json) (sequence 5). Under [C2PA 2.2, §15.8](https://spec.c2pa.org/specifications/specifications/2.2/specs/C2PA_Specification.html), a validator using that list alone disregards these timestamps when checking the validity period of the content-signing certificate.
 
@@ -61,3 +61,9 @@ These records document the versions and the times reported by the service. They 
 The time when I received the news is my own account, to the minute.
 
 [Selected GitHub fields](github-events.json) distinguish commit dates from push events. The merge commit is dated 2026-12-15 07:46:08 UTC (2026-12-15 15:46:08 Beijing time). The separate `merged_at` field on [pull request #9](https://github.com/openai/math/pull/9) reads 2026-12-15 07:46:09 UTC (2026-12-15 15:46:09 Beijing time). The two timestamps describe different GitHub records.
+
+### First release of this repository
+
+GitHub records the publication of [v0.1.0](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0) at 07:27:01 Beijing time on 16 December 2026 (15 December 2026, 23:27:01 UTC). The [release commit](https://github.com/zpzhou-io/beal-upper-lower-bounds/commit/6f4d1377e96df52d5b0cf2887b480199563d9c2f) contains [the report](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf), the accompanying programs and the computation records.
+
+To check the files in that release, use the [original checksums for all 84 files](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/SHA256SUMS). The working branch keeps checksums for the historical drafts and search materials. Revisions to the report and its exposition leave those records unchanged.

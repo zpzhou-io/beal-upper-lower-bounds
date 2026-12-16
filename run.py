@@ -1,4 +1,4 @@
-"""Check the comparison table and the coverage of the five archived intervals."""
+"""Check the bounds, saved search results and historical files."""
 import argparse
 import csv
 from hashlib import sha256
@@ -55,25 +55,45 @@ def audit():
     print("The historical inner searches were not rerun.")
 
 
-def integrity():
-    """Check the distribution before changing any tracked files or saving notebooks."""
-    files = set()
-    for line in (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+def check_manifest(directory):
+    """Verify one SHA256SUMS file relative to the directory that contains it."""
+    names = set()
+    for line in (directory / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         digest, name = line.split("  ", 1)
-        path = (ROOT / name).resolve()
-        if not path.is_relative_to(ROOT) or path in files or not path.is_file():
+        path = (directory / name).resolve()
+        if not path.is_relative_to(directory) or not path.is_file():
             raise ValueError(f"invalid or missing file: {name}")
+        relative = path.relative_to(directory).as_posix()
+        if relative in names:
+            raise ValueError(f"duplicate checksum entry: {name}")
         if sha256(path.read_bytes()).hexdigest() != digest:
-            raise ValueError(f"file changed: {name}")
-        files.add(path)
-    if not files:
-        raise ValueError("empty checksum list")
-    print(f"PASS integrity: {len(files)} files match SHA256SUMS.")
+            raise ValueError(f"file changed: {path.relative_to(ROOT)}")
+        names.add(relative)
+    return names
+
+
+def integrity():
+    """Check the fixed archive and the files identified by its search manifest."""
+    expected = {
+        "history/five-signatures-v1.pdf", "history/statement-all.pdf",
+        "replay/history.txt", "replay/SHA256SUMS",
+    }
+    if check_manifest(ROOT) != expected:
+        raise ValueError("unexpected entries in the archive checksum list")
+    search_files = check_manifest(ROOT / "replay")
+    if len(search_files) != 27:
+        raise ValueError("expected 27 archived search files")
+    print("PASS integrity: two historical PDFs, the run log, the search manifest "
+          "and all 27 archived search files match their checksums.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=("all", "comparison", "records", "integrity", "audit"))
+    parser.add_argument(
+        "task", choices=("all", "comparison", "records", "integrity", "audit"),
+        help=("all runs comparison and records without repeating the searches. "
+              "integrity checks the fixed archive. audit tests the implementation."),
+    )
     task = parser.parse_args().task
     if sys.version_info < (3, 10) or not __debug__:
         sys.exit("Use Python 3.10 or later without -O.")

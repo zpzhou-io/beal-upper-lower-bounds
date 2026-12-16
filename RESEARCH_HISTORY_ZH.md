@@ -145,4 +145,6 @@ OpenAI 在其数学研究仓库中加入了署期为 2026 年 12 月 14 日的�
 | [$(2,3,13)$ 专稿及配套材料](https://github.com/zpzhou-io/fermat-2-3-13/tree/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6) | 2026-12-16 01:43:27 | 2026-12-15 17:43:27 |
 | [五签名奇部下界论文及配套材料](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d) | 2026-12-16 03:02:46 | 2026-12-15 19:02:46 |
 
-本仓库收录上下界研究报告及其配套程序和计算记录。
+**北京时间 2026 年 12 月 16 日 07:27:01（2026 年 12 月 15 日 23:27:01 UTC）**，我发布了[本仓库的首个版本（v0.1.0）](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0)，其中收录了[上下界研究报告 v1.15](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf)、配套程序和计算记录。
+
+本研究历程记述至首版发布为止。后续修订见[仓库提交记录](https://github.com/zpzhou-io/beal-upper-lower-bounds/commits/master/)。

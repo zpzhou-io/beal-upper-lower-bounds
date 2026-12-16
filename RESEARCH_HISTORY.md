@@ -145,4 +145,6 @@ I uploaded the paper on $(2,3,13)$ and the paper on lower bounds for five signat
 | [Paper and computations for $(2,3,13)$](https://github.com/zpzhou-io/fermat-2-3-13/tree/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6) | 2026-12-16 01:43:27 | 2026-12-15 17:43:27 |
 | [Paper and computations on lower bounds for five signatures](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d) | 2026-12-16 03:02:46 | 2026-12-15 19:02:46 |
 
-This repository contains the report on upper and lower bounds, together with its programs and computation records.
+At **07:27:01 Beijing time on 16 December 2026 (15 December 2026, 23:27:01 UTC)**, I published the [first release of this repository (v0.1.0)](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0). It includes [version 1.15 of the report on upper and lower bounds](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf), the accompanying programs and the computation records.
+
+This account ends with the first release. The [commit history](https://github.com/zpzhou-io/beal-upper-lower-bounds/commits/master/) records subsequent revisions.

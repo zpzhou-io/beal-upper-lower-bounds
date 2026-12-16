@@ -1,8 +1,18 @@
 # The five remaining intervals for (4,5,p)
 
-This directory accompanies the report on the application of odd-part bounds to the Beal conjecture. It contains the recorded searches for the upper intervals only. The original runs used the height inputs of 9 December 2026. The article on the lower bounds and its separate calculations 7.7 and 7.11 are logically distinct. None of the lower-bound programs needs this directory.
+[Report](../beal-upper-lower-bounds.pdf) · [Verification guide](../CHECKS.md) · [Five original records](records/README.md)
 
-Write |z| = 2^a w with w positive and odd. Each row covers both signs of z and includes both endpoints with step two. The scanner takes x positive, because replacing x by −x preserves x^4. It treats signed y. The upper estimates and local restrictions are mathematical inputs.
+For $x^4+y^5=z^p$ with prime $p\ge11$, the upper and lower bounds leave five intervals to search. This directory contains the programs and records for those searches. The searches use the height estimates of 9 December 2026. The [lower-bound paper](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d) gives the lower bounds in the “Required w” column. Its computations are separate from the searches here.
+
+| To do this | Start here |
+| --- | --- |
+| Inspect the interval, run times and outcome for one exponent | [Guide to the five JSON records](records/README.md) and [eight run summaries](history.txt) |
+| Check the original records without running the sieve | [Check the records](#check-the-records) |
+| Read the search algorithm | [Bounds and filters](ranges.py), [progressions](jobs.py), [sieve](sieve.cpp), [sieve interface](engine.py) and [exact tests](jobs.py#L111) |
+| Repeat the searches with fresh checkpoints | [Run the searches locally](#recompute-the-integer-searches-locally) |
+| Compare the archived results with a completed rerun | [Saved rerun](../results/fresh/) and [comparison script](check_fresh.py) |
+
+Write $|z|=2^a w$ with $w$ positive and odd. Each row covers both signs of $z$ and includes both endpoints with step two. It suffices to take $x>0$ because replacing $x$ by $-x$ preserves $x^4$. The program allows either sign of $y$.
 
 | p | Required w | Recorded w | w with nonempty jobs | Progressions | Exact tests | Hits |
 |---:|:---|:---|---:|---:|---:|---:|

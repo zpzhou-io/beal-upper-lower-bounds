@@ -41,7 +41,7 @@ The [driver](../run.py#L91) records the machine clock in `runs[].utc` at the sta
 | 13 | 2 | 2026-12-13 06:37:31 | 2026-12-12 22:37:31 |
 | 13 | 3 | 2026-12-13 06:41:33 | 2026-12-12 22:41:33 |
 
-The five JSON files match the corresponding entries in my working archive byte for byte. My file library records the creation of that archive entry at 2026-12-13 07:04:55 Beijing time (2026-12-12 23:04:55 UTC). The JSON files and log have no digital signature or independent timestamp token. The [SHA-256 list](../SHA256SUMS) lets readers check the bytes. The dates come from the machine clock and the archive record.
+The five JSON files match the corresponding entries in my working archive byte for byte. My file library records the creation of that archive entry at 2026-12-13 07:04:55 Beijing time (2026-12-12 23:04:55 UTC). The JSON files and log have no digital signature or independent timestamp token. The [search checksums](../SHA256SUMS) cover the JSON records. The [archive checksums](../../SHA256SUMS) cover the log. The dates come from the machine clock and the archive record.
 
 ## Check the results
 
