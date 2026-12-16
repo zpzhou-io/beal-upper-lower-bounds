@@ -1,12 +1,12 @@
 # 研究历程
 
-[English](RESEARCH_HISTORY.md) · [研究报告](beal-upper-lower-bounds.pdf) · [历史稿与时间记录](history/README.md)
+[English](RESEARCH_HISTORY.md) · [研究报告](beal-upper-lower-bounds.pdf) · [历史稿件](history/README.md)
 
 本文记录我独立研究 Beal 猜想的历程。我着重研究了如何利用 $z$ 的奇部下界，进一步缩小此前由高度估计确定的搜索范围。这些高度估计依赖 IUT 理论。我仍在独立核验报告中的完整论证。
 
-文中日期均按北京时间（UTC+8）记载。列出具体时刻时，同时给出带完整日期的协调世界时（UTC）。多项工作并行开展，成稿或修订日期只标明相应版本的时间。
+文中日期均按北京时间（UTC+8）记载。多项工作并行开展，稿件日期对应文中所述的版本。
 
-在 ChatGPT 的协助下，我根据研究笔记、草稿、截图、计算日志、2026 年与 ChatGPT 的对话记录及个人回忆整理了这份时间线。仓库收录了部分有代表性的稿件和计算记录。其余草稿、研究笔记、计算记录及与 ChatGPT 的对话由我个人保存。仅依据个人回忆记述的事项已在文中注明。
+在 ChatGPT 的协助下，我根据研究笔记、草稿、计算日志、截图、2026 年与 ChatGPT 的对话记录及个人回忆整理了这份时间线。为说明研究过程，文中选录了部分早期稿件和计算记录。仅依据个人回忆记述的事项已在文中注明。
 
 核验本报告中的计算，可参阅[计算核验说明](CHECKS.md)、[五项搜索的结果与原始记录](replay/records/README.md)和[复算记录](results/fresh/)。
 
@@ -70,21 +70,17 @@ $$
 
 我继续审查和修订[第一篇论文](https://arxiv.org/abs/2503.14510v2)和[第二篇论文](https://arxiv.org/abs/2510.05448v2)及其配套计算材料。我整理了 $(3,5,p)$ 的 Hecke 筛选结果，撰写了关于 $(3,7,p)$ 模方法下界的研究稿件，并重新核验了 $(3,7,11)$ 模形式计算涉及的各个水平。
 
-截至 12 月 8 日，我已写出一篇关于 $(4,5,11)$ 的独立草稿。该稿定理 1.1 对满足 $|x|,|y|,|z|>1$ 的本原整数解给出下界 $w>5\,000$。其中的广义黎曼猜想（GRH）假设仅涉及第 3 节中未给出完整认证的部分纯五次域的类群和单位计算。
+截至 12 月 8 日，我已写出一篇[关于 $(4,5,11)$ 的专稿](history/README.md#other-drafts)。该稿定理 1.1 对满足 $|x|,|y|,|z|>1$ 的本原整数解给出下界 $w>5\,000$。其中的广义黎曼猜想（GRH）假设仅涉及第 3 节中未给出完整认证的部分纯五次域的类群和单位计算。
 
 同一稿件的 *Finite calculation 8.2* 记录了另一项计算。我采用 12 月 6 日版的高度估计，对 $z$ 的两种符号搜索了 $5\,001\le w\le815\,713$ 内的全部奇数 $w$，未发现非平凡本原解。这项整数搜索本身不使用上述 GRH 假设。专稿定理 1.2 在定理 1.1 的假设和第 7 节的高度不等式下，排除了全部非平凡本原整数解。
 
-我保存的这份专稿 PDF 的[内嵌时间戳](history/README.md#other-drafts)为北京时间 2026 年 12 月 8 日 05:35:25（2026 年 12 月 7 日 21:35:25 UTC）。第 7 页的搜索结果表在该文件的内容签名覆盖范围内。
-
 ### 12 月 9 日
 
-北京时间 2026 年 12 月 9 日 20:27:48（2026 年 12 月 9 日 12:27:48 UTC），我提交了第二篇论文的修订版（[arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2)）。在[第 3 页定理 1.2 后的段落](https://arxiv.org/pdf/2510.05448v2#page=3)中，我概述了如何将高度上界与奇部下界结合起来处理剩余四族方程。该段最后两句也说明了当时的核验进度。
-
-> We then search the resulting ranges. We are now checking the arguments and computations and will present the details in a subsequent work.
+我提交了论文修订稿 [arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2)。在[定理 1.2 后的一段](https://arxiv.org/pdf/2510.05448v2#page=3)中，我概述了如何结合高度上界、奇部下界与有限搜索处理剩余四族方程，并说明当时仍在核验相关论证和计算。
 
 ### 12 月 10 日
 
-我提交了第一篇论文的修订版（[arXiv:2503.14510v2](https://arxiv.org/abs/2503.14510v2)）。arXiv 按 UTC 记录的提交日期为 2026 年 12 月 9 日，换算为北京时间已是 2026 年 12 月 10 日。
+我提交了论文修订稿 [arXiv:2503.14510v2](https://arxiv.org/abs/2503.14510v2)。arXiv 按 UTC 记录的提交日期为 2026 年 12 月 9 日，换算为北京时间已是 12 月 10 日。
 
 ### 12 月 9–12 日的并行工作
 
@@ -96,36 +92,32 @@ $$
 
 我交叉核验了 $(3,4,p)$ 和 $(3,5,p)$ 的筛选计算，并对 $(3,7,p)$ 进行了进一步的区间搜索。
 
-我采用 12 月 9 日版的高度数据，重新搜索了 $(4,5,11)$ 的同一区间 $5\,001\le w\le815\,713$。当天的工作档案保存了 $(4,5,p)$ 在 $p=11,13,17,19,23$ 时的[五项搜索结果](replay/records/README.md#run-times)。程序共进行了 130,253 次精确检验，在所搜区间内未发现解。
+我采用 12 月 9 日版的高度数据，重新搜索了 $(4,5,11)$ 的同一区间 $5\,001\le w\le815\,713$。当天的工作档案保存了 $(4,5,p)$ 在 $p=11,13,17,19,23$ 时的[五项搜索结果](replay/records/README.md)。程序共进行了 130,253 次精确检验，在所搜区间内未发现解。
 
-当天上午，我把此前分别开展的五个签名的下界研究整理成[五份分稿](history/README.md#other-drafts)及配套计算材料，随后汇编成[39 页英文工作稿](history/statement-all.pdf)。其中，第 3、4 节以提纲形式分别给出 $(3,5,p)$ 和 $(3,7,p)$ 的证明。
-
-工作稿内嵌时间戳为北京时间 2026 年 12 月 13 日 15:13:53（2026 年 12 月 13 日 07:13:53 UTC）。
+我把此前分别开展的五个签名的下界研究整理成[五份分稿](history/README.md#other-drafts)及配套计算材料，随后汇编成[39 页英文工作稿](history/statement-all.pdf)。其中，第 3、4 节以提纲形式分别给出 $(3,5,p)$ 和 $(3,7,p)$ 的证明。
 
 ### 12 月 14 日
 
-我把此前数周的研究整理成[62 页的五签名奇部下界论文](history/five-signatures-v1.pdf)，并保存了配套的 LaTeX 源码和计算材料。这一版的文件名为 `five-signatures-v1.pdf`，下文简称 v1。
-
-v1 内嵌时间戳为北京时间 2026 年 12 月 14 日 02:25:23（2026 年 12 月 13 日 18:25:23 UTC）。两份历史稿均已由后续版本取代。[历史稿说明](history/README.md)列出了原文件哈希、数字签名和时间戳的核验结果及其限制。
+我将工作稿扩写为[62 页的五签名奇部下界论文](history/five-signatures-v1.pdf)（v1），并保存了 LaTeX 源码和配套计算材料。此后我又对该稿作了修订。
 
 ### 12 月 14–16 日
 
 我继续完善五个签名的下界论证，核对程序与计算记录，并在撰写[本研究报告](beal-upper-lower-bounds.pdf)时，综合复核此前的上界、下界和有限搜索结果。
 
-整理上述两份稿件时，我已无法调取此前在本地对 $(4,5,11)$ 小奇部情形所做的搜索记录。后续修订时，我重新核对了小奇部情形的数域计算，并为新稿准备了相应的计算证书。
+在后续修订中，我重新核对了 $(4,5,11)$ 小奇部情形的数域计算，并为新稿准备了相应的计算证书。
 
-对于 $(4,5,11)$，五签名论文的 [39 页工作稿定理 5.1](history/statement-all.pdf#page=29) 给出 $w\ge727$，[v1 定理 6.1](history/five-signatures-v1.pdf#page=50) 给出 $w\ge739$。两稿在 $z<0$ 时均给出 $w\ge1\,031$。[v14.11 定理 7.12](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf#page=65) 对两种符号均给出 $w\ge5\,001$，与此前整数搜索所覆盖区间的下端点一致。这三条定理均未列出 GRH 假设。计算 7.11 的[程序和记录](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d/computations/4511)收录在下界论文的配套仓库中。
+对于 $(4,5,11)$，五签名论文的 [39 页工作稿定理 5.1](history/statement-all.pdf#page=29) 给出 $w\ge727$，[v1 定理 6.1](history/five-signatures-v1.pdf#page=50) 给出 $w\ge739$。两稿在 $z<0$ 时均给出 $w\ge1\,031$。[v14.11 定理 7.12](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf#page=65) 对 $z$ 的两种符号均给出 $w\ge5\,001$，与整数搜索区间的下端点一致。这三条定理均未列出 GRH 假设。计算 7.11 的[程序和记录](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d/computations/4511)收录在下界论文的配套仓库中。
 
 ## 2026 年 12 月 15–16 日 · 准备公开研究材料
 
 ### 12 月 15 日
 
-北京时间 2026 年 12 月 15 日 22:49（2026 年 12 月 15 日 14:49 UTC），我收到消息，得知 OpenAI 已在 GitHub 上公开稿件 [*Beal’s conjecture and primes of order three*](https://github.com/openai/math/blob/b114a055eff859a44125453ac48797b1e16702db/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md)。当时我仍在修订五签名下界论文并整理本报告。得知这一消息后，我决定提前公开已有的研究材料，当晚便开始整理稿件、程序和计算记录。
+当晚，我得知 OpenAI 已在 GitHub 上公开稿件 [*Beal’s conjecture and primes of order three*](https://github.com/openai/math/blob/b114a055eff859a44125453ac48797b1e16702db/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md)。当时，我仍在修订五签名下界论文并撰写本报告。得知这一消息后，我决定提前公开已有的研究材料，随即开始整理稿件、程序和计算记录。
 
 ### 12 月 16 日
 
 我将 [$(2,3,13)$ 专稿](https://github.com/zpzhou-io/fermat-2-3-13/tree/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6)和[五签名奇部下界论文](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d)连同各自的计算材料分别上传至两个 GitHub 仓库。
 
-北京时间 2026 年 12 月 16 日 07:27:01（2026 年 12 月 15 日 23:27:01 UTC），我发布了本仓库的[首个版本（v0.1.0）](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0)。该版本保留了当时的[研究报告 v1.15](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf)、配套程序和计算记录。12 月 15–16 日的 GitHub 记录可通过[历史稿与时间记录](history/README.md#release-records)查阅。
+同日，我发布了本仓库的[首个版本（v0.1.0）](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0)。该版本保留了当时的[研究报告 v1.15](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf)、配套程序和计算记录。
 
 本研究历程记述至首版发布为止。后续修订见[仓库提交记录](https://github.com/zpzhou-io/beal-upper-lower-bounds/commits/master/)。

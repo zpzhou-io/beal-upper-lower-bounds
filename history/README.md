@@ -48,7 +48,7 @@ The content signatures and document hashes of all eight PDFs were verified. The 
 
 The 39-page draft describes Sections 3 and 4 as outlines. The designation *v1* for the 62-page manuscript follows its original filename and the accompanying materials. Neither title page gives an author’s name. [Theorem 5.1 of the working draft](statement-all.pdf#page=29) and [Theorem 6.1 of v1](five-signatures-v1.pdf#page=50) state the bounds for $(4,5,p)$ in the respective versions.
 
-The timeline uses the embedded [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161.html) times, dropping fractional seconds. Each token refers to the corresponding content signature. The C2PA creation action is a separate assertion by the generating service. Neither time dates the start of the research or the completion of a proof.
+For these two drafts, the research history uses the dates of the embedded [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161.html) timestamps in Beijing time. Each token refers to the corresponding content signature. The C2PA creation action is a separate assertion by the generating service. Neither time dates the start of the research or the completion of a proof.
 
 - **File integrity.** From the repository root, `python -B run.py integrity` checks the two historical PDFs, including their embedded credentials, against the [archive checksums](../SHA256SUMS). It also checks the run log and the files listed in the [search manifest](../replay/SHA256SUMS). This command checks file hashes only.
 - **Content signature.** The credentials in the two historical PDFs identify OpenAI Media Service. The PS256 signatures, the three assertion digests in each credential and the PDF data hashes verified. The signed ranges include every page content stream and exclude the credential itself. The signing chains verified against SSL.com C2PA RSA Root CA 2025 from the [C2PA signing list](https://github.com/c2pa-org/conformance-public/blob/main/trust-list/C2PA-TRUST-LIST.json), sequence 8.
@@ -57,8 +57,6 @@ The timeline uses the embedded [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161
 These records document the versions and the times reported by the service. They provide no independent certification of personal authorship, first public availability or mathematical correctness.
 
 ### Release records
-
-The time when I received the news is my own account, to the minute.
 
 [Selected GitHub fields](github-events.json) distinguish commit dates from push events. The merge commit is dated 2026-12-15 07:46:08 UTC (2026-12-15 15:46:08 Beijing time). The separate `merged_at` field on [pull request #9](https://github.com/openai/math/pull/9) reads 2026-12-15 07:46:09 UTC (2026-12-15 15:46:09 Beijing time). The two timestamps describe different GitHub records.
 
