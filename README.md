@@ -2,7 +2,7 @@
 
 [Report (PDF)](beal-upper-lower-bounds.pdf) · [LaTeX source](paper/main.tex) · [Computational checks](CHECKS.md) · [Research history](#research-history) · [First release (v0.1.0)](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0)
 
-**This report combines my earlier work with results of other authors to give a proposed proof of Beal’s conjecture.** Any counterexample would give a solution in one of four families with a prime exponent $p\ge7$. For $p\ge11$, I combine upper bounds on the bases with lower bounds on the odd part of $z$ to exclude all four families under the assumptions below. For $p=7$, two equations require separate arguments.
+**This report presents an approach to Beal’s conjecture based on upper and lower bounds for generalized Fermat equations, combining my earlier work with results of other authors.** Any counterexample would give a solution in one of four families with a prime exponent $p\ge7$. For $p\ge11$, I combine upper bounds on the bases with lower bounds on the odd part of $z$ to exclude all four families under the assumptions below. For $p=7$, two equations require separate arguments.
 
 **Work in progress.** The bounds on exponents, valuations and heights depend on inter-universal Teichmüller theory (IUT). My independent review is ongoing. In particular, I have yet to verify the degree-seven and degree-eight field enumerations used in the final two cases.
 
@@ -72,22 +72,20 @@ See the [verification guide](CHECKS.md) for implementation tests and the [replay
 
 ## Research history
 
-By **late November 2026**, I was studying how lower bounds for the odd part of $z$ could narrow the search intervals left by the height estimates. By **28 November**, I had prepared separate drafts and supporting computations for $(4,5,p)$ and $(3,5,p)$.
+This timeline traces the independent development of my approach to Beal’s conjecture.
 
-By **5 December 2026**, I had planned two manuscripts. One would collect the lower bounds for several signatures. The other, the present report, would compare the bounds for four families and describe the searches where the bounds overlap.
+In late November 2026, I was studying how lower bounds for the odd part of $z$ could narrow the search ranges allowed by my earlier height estimates. By 28 November I had drafted separate studies of $(4,5,p)$ and $(3,5,p)$ with supporting computations. By 5 December I had decided to present the lower bounds for several signatures in one paper and to compare the upper and lower bounds for the four remaining families in a separate report.
 
-Dates in this account follow Beijing time (UTC+8). The table gives both UTC and Beijing time for six selected records.
+| Date in Beijing (UTC+8) | Selected milestones |
+| --- | --- |
+| 8 Dec 2026 | My [unpublished draft on $(4,5,11)$](history/README.md#other-drafts) recorded a search over $5\,001\le w\le815\,713$ for both signs of $z$. |
+| 9 Dec 2026 | I submitted [arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2). [After Theorem 1.2](https://arxiv.org/pdf/2510.05448v2#page=3), I outlined the approach and noted that I was checking the arguments and computations. |
+| 13 Dec 2026 | My working archive contains the [search results](replay/records/README.md#run-times) for $(4,5,p)$ with $p=11,13,17,19,23$. |
+| 13 Dec 2026 | I brought the lower bounds for five signatures together in a [39-page working draft](history/statement-all.pdf). |
+| 14 Dec 2026 | I expanded the working draft into a [62-page manuscript](history/five-signatures-v1.pdf). |
+| 16 Dec 2026 | The [first release (v0.1.0)](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0) preserves the report, programs and computation records in their original form. |
 
-| UTC | Beijing time (UTC+8) | Record |
-| --- | --- | --- |
-| 2026-12-07 21:35:25 | 2026-12-08 05:35:25 | **Embedded PDF timestamp.** A [private draft on $(4,5,11)$](history/README.md#other-drafts) records a search using the height estimates of 6 December. It covered every odd $w$ from $5\,001$ to $815\,713$ for both signs of $z$ and found no solutions. |
-| 2026-12-09 12:27:48 | 2026-12-09 20:27:48 | **arXiv submission.** I submitted [arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2). In the [paragraph after Theorem 1.2](https://arxiv.org/pdf/2510.05448v2#page=3), I outlined the approach developed in this report and noted that I was already checking the arguments and computations. |
-| 2026-12-12 23:04:55 | 2026-12-13 07:04:55 | **Archive entry.** My working archive contains the [results of five searches](replay/records/README.md#run-times), including a repeat search over the same interval for $p=11$. |
-| 2026-12-13 07:13:53 | 2026-12-13 15:13:53 | **Embedded PDF timestamp.** The [39-page working draft](history/statement-all.pdf) brings together lower bounds for five signatures. |
-| 2026-12-13 18:25:23 | 2026-12-14 02:25:23 | **Embedded PDF timestamp.** The [62-page manuscript](history/five-signatures-v1.pdf) expands the preceding draft. |
-| 2026-12-15 23:27:01 | 2026-12-16 07:27:01 | **First GitHub release.** I published [v0.1.0](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0) with [report v1.15](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf), the accompanying programs and the computation records. |
-
-[Full timeline in English](RESEARCH_HISTORY.md) · [Full timeline in Chinese](RESEARCH_HISTORY_ZH.md) · [Historical drafts and time records](history/README.md)
+Full timeline ([English](RESEARCH_HISTORY.md) · [中文](RESEARCH_HISTORY_ZH.md)) · [Historical drafts and time records](history/README.md)
 
 ## Acknowledgements
 

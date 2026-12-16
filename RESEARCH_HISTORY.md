@@ -2,13 +2,11 @@
 
 [Chinese version](RESEARCH_HISTORY_ZH.md) · [Research report](beal-upper-lower-bounds.pdf) · [Historical drafts and time records](history/README.md)
 
-This account traces how I used height bounds and lower bounds for the odd part to identify the intervals that still required a search. The report uses height estimates that depend on inter-universal Teichmüller theory (IUT). My independent review of the full argument is ongoing.
+This account traces the independent development of my approach to Beal’s conjecture. A central question was how far lower bounds for the odd part of $z$ could narrow the search ranges allowed by my earlier height estimates. Those estimates depend on inter-universal Teichmüller theory (IUT). My independent review of the full argument is ongoing.
 
-**Dates are in Beijing time (UTC+8).** Whenever I give a time of day, I also give the full date and time in UTC. Several lines of work overlapped. I describe the results as stated in each manuscript. Dates of drafts and revisions refer to those versions alone.
+Dates follow Beijing time (UTC+8). Where I give a time of day, I include the full date and time in UTC as well. Several lines of work overlapped. The dates of drafts and revisions refer to the versions described.
 
-ChatGPT helped me compile this account from my recollections, working notes, drafts, screenshots, computation logs and conversations with ChatGPT in 2026.
-
-I have included a selection of historical materials here. Other research notes, intermediate drafts, computation records and conversations with ChatGPT remain in my private archive and are not included in this repository. I have indicated where an account rests solely on my recollection.
+With ChatGPT’s help, I compiled this account from my working notes, drafts, screenshots, computation logs, conversations with ChatGPT in 2026 and personal recollections. I have included selected drafts and computational records here. Other drafts, notes, computation records and conversations with ChatGPT remain in my private archive. I indicate where I rely on recollection alone.
 
 For the computations supporting this report, see the [verification instructions](CHECKS.md), [search results and original records](replay/records/README.md) and [rerun records](results/fresh/).
 
@@ -46,7 +44,7 @@ I examined how the lower bounds for $(4,5,n)$ and $(3,5,p)$ could narrow the sea
 
 I ran local computations for $(4,5,13)$, continued work on the number field descent and local restrictions for $(4,5,11)$, and assembled the lower-bound calculations for $(3,7,11)$ and $(3,7,13)$.
 
-**I also recall** spending several days in late November and early December running searches on my computer in order of increasing $w$, mainly for $(4,5,11)$ and $(4,5,13)$. I did not record the details of those particular runs in my conversations with ChatGPT at the time. I had accumulated a large number of search programs downloaded from the ChatGPT website. When I later cleared out those programs, I also deleted most of the files associated with these runs. I can therefore no longer reconstruct the exact date and search interval of each run.
+I also recall spending several days in late November and early December searching in order of increasing $w$ on my computer, mainly for $(4,5,11)$ and $(4,5,13)$. I did not describe these particular runs in my conversations with ChatGPT. I had accumulated a large number of search programs from the ChatGPT website. When I cleared out those downloads, I also deleted most of the files from these runs. I can no longer reconstruct the exact dates and intervals of those runs.
 
 ## December 2026 · Bounds and search intervals
 
@@ -80,7 +78,7 @@ The PDF I retained for this draft carries an [embedded timestamp](history/README
 
 ### 9 December
 
-I submitted the revised version of my second paper ([arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2)). In the [paragraph following Theorem 1.2 on page 3](https://arxiv.org/pdf/2510.05448v2#page=3), I outlined how to combine the height bounds and the lower bounds for the odd part in the four remaining families. The last two sentences describe the status of the work at the time.
+I submitted the revised version of my second paper ([arXiv:2510.05448v2](https://arxiv.org/abs/2510.05448v2)) at 20:27:48 Beijing time on 9 December 2026 (9 December 2026, 12:27:48 UTC). In the [paragraph following Theorem 1.2 on page 3](https://arxiv.org/pdf/2510.05448v2#page=3), I outlined how to combine the height bounds and the lower bounds for the odd part in the four remaining families. The last two sentences describe the status of the work at the time.
 
 > We then search the resulting ranges. We are now checking the arguments and computations and will present the details in a subsequent work.
 
@@ -98,27 +96,23 @@ I revised the manuscript on $(2,3,13)$, particularly the twists of the modular c
 
 I cross-checked the sieve computations for $(3,4,p)$ and $(3,5,p)$ and ran further interval searches for $(3,7,p)$.
 
-Using the height estimates of 9 December, I repeated the search over $5\,001\le w\le815\,713$ for $(4,5,11)$. The working archive from that day contains the [results of five searches](replay/records/README.md) for $(4,5,p)$ at $p=11,13,17,19,23$. The programs performed 130,253 exact tests and found no solutions in the intervals searched.
+Using the height estimates of 9 December, I repeated the search over $5\,001\le w\le815\,713$ for $(4,5,11)$. The working archive from that day contains the [results of five searches](replay/records/README.md#run-times) for $(4,5,p)$ at $p=11,13,17,19,23$. The programs performed 130,253 exact tests and found no solutions in the intervals searched.
 
 That morning I assembled [five individual drafts](history/README.md#other-drafts) and their supporting computations. I then combined them into a [39-page working draft](history/statement-all.pdf). Sections 3 and 4 present proof outlines for $(3,5,p)$ and $(3,7,p)$, respectively.
 
-The embedded timestamp reads **13 December 2026, 15:13:53 Beijing time (13 December 2026, 07:13:53 UTC)**.
+The embedded timestamp reads 13 December 2026, 15:13:53 Beijing time (13 December 2026, 07:13:53 UTC).
 
 ### 14 December
 
 I brought together the work of the preceding weeks in a [62-page manuscript on lower bounds for five signatures](history/five-signatures-v1.pdf). I also saved the LaTeX source and supporting computational materials. I refer to this version as v1 after its filename, `five-signatures-v1.pdf`.
 
-The embedded timestamp reads **14 December 2026, 02:25:23 Beijing time (13 December 2026, 18:25:23 UTC)**. Later revisions supersede both drafts. The [archive notes](history/README.md) give the file hashes and explain how the signatures and timestamps were checked and what those checks establish.
+The embedded timestamp reads 14 December 2026, 02:25:23 Beijing time (13 December 2026, 18:25:23 UTC). Later revisions supersede both drafts. The [archive notes](history/README.md) give the file hashes and explain how the signatures and timestamps were checked and what those checks establish.
 
 ### 14–16 December
 
-I continued reviewing and refining the lower-bound arguments for the five signatures and checking the programs and computation records. I reviewed the upper bounds, lower bounds and finite searches together as I wrote [the present report](beal-upper-lower-bounds.pdf).
+I continued to refine the lower-bound arguments for the five signatures and check the programs and their outputs. In preparing [this report](beal-upper-lower-bounds.pdf), I reviewed how the upper bounds, lower bounds and finite searches fit together.
 
-By 8 December I had completed the integer search for both signs of $z$ and every odd $w$ in $5\,001\le w\le815\,713$, as recorded in *Finite calculation 8.2* of my separate draft on $(4,5,11)$. On 13 December I [repeated the search over the same interval](replay/records/README.md) using updated height estimates.
-
-I had also run local searches for small odd parts in $(4,5,11)$. I later deleted the relevant search records while clearing out the programs, so I could not provide those results to ChatGPT when I asked it to help prepare the 39-page working draft and the 62-page first version (v1) of the paper on five signatures. At the time, I gave priority to reviewing and refining the main arguments and deferred rerunning those searches and generating the corresponding computational certificates. The bounds in those two drafts therefore reflected only the material available for writing them and did not cover all the searches I had already carried out.
-
-In a subsequent revision, I rechecked the number field computations for small odd parts and prepared the corresponding computational certificates for the revised manuscript.
+For $(4,5,11)$, the records of my earlier local searches for small odd parts were no longer available when I prepared the two drafts. In a later revision I rechecked the number field computations for small odd parts and prepared the corresponding computational certificates.
 
 For $(4,5,11)$, [Theorem 5.1 of the 39-page working draft](history/statement-all.pdf#page=29) gives $w\ge727$, and [Theorem 6.1 of v1](history/five-signatures-v1.pdf#page=50) gives $w\ge739$. Both give $w\ge1\,031$ when $z<0$. [Theorem 7.12 of v14.11](https://github.com/zpzhou-io/fermat-odd-part-bounds/blob/a4c658df63935e236bf76c70027b8436319ff50d/fermat-odd-part-bounds.pdf#page=65) gives $w\ge5\,001$ for both signs of $z$, matching the lower endpoint of the interval I had already searched. None of these three theorem statements includes a GRH assumption. The companion repository for the lower-bound paper contains the [programs and records for Computation 7.11](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d/computations/4511).
 
@@ -126,25 +120,12 @@ For $(4,5,11)$, [Theorem 5.1 of the 39-page working draft](history/statement-all
 
 ### 15 December
 
-OpenAI added the manuscript [*Beal’s conjecture and primes of order three*](https://github.com/openai/math/blob/b114a055eff859a44125453ac48797b1e16702db/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md), dated 14 December 2026, to its mathematics repository. GitHub records several distinct events for this update.
-
-| GitHub record | Beijing time (UTC+8) | UTC |
-|---|---|---|
-| [Original commit containing the manuscript](https://github.com/openai/math/commit/b114a055eff859a44125453ac48797b1e16702db) | 2026-12-15 15:37:17 | 2026-12-15 07:37:17 |
-| [Push creating the remote branch](https://api.github.com/repos/openai/math/activity?ref=refs%2Fheads%2Fcodex%2Fupdate-12-14&activity_type=branch_creation) | 2026-12-15 15:43:28 | 2026-12-15 07:43:28 |
-| [Merge commit on the main branch](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676) | 2026-12-15 15:46:08 | 2026-12-15 07:46:08 |
-
-At **22:49 Beijing time on 15 December 2026 (15 December 2026, 14:49 UTC)**, I received a message telling me that OpenAI had made this manuscript available on GitHub. I was still revising the paper on lower bounds and preparing the report on upper and lower bounds. I immediately began assembling my existing manuscripts, programs and computation records for release on GitHub so that others could examine and check them.
+At 22:49 Beijing time on 15 December 2026 (15 December 2026, 14:49 UTC), I received a message telling me that OpenAI had posted [*Beal’s conjecture and primes of order three*](https://github.com/openai/math/blob/b114a055eff859a44125453ac48797b1e16702db/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/README.md) on GitHub. I was still revising the paper on lower bounds for five signatures and preparing this report. The news prompted me to share my work earlier than I had planned. That evening I began assembling the existing drafts, programs and computation records for release.
 
 ### 16 December
 
-I uploaded the paper on $(2,3,13)$ and the paper on lower bounds for five signatures to separate GitHub repositories, each with its supporting computations. The table gives the creation time of the `master` branch in each repository.
+I posted the [paper on $(2,3,13)$](https://github.com/zpzhou-io/fermat-2-3-13/tree/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6) and the [paper on lower bounds for five signatures](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d) in separate GitHub repositories, each with its supporting computations.
 
-| Companion repository | Beijing time (UTC+8) | UTC |
-|---|---|---|
-| [Paper and computations for $(2,3,13)$](https://github.com/zpzhou-io/fermat-2-3-13/tree/63fa0a5c1937e1906f94c4a8dd1a684d27aac8a6) | 2026-12-16 01:43:27 | 2026-12-15 17:43:27 |
-| [Paper and computations on lower bounds for five signatures](https://github.com/zpzhou-io/fermat-odd-part-bounds/tree/a4c658df63935e236bf76c70027b8436319ff50d) | 2026-12-16 03:02:46 | 2026-12-15 19:02:46 |
-
-At **07:27:01 Beijing time on 16 December 2026 (15 December 2026, 23:27:01 UTC)**, I published the [first release of this repository (v0.1.0)](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0). It includes [version 1.15 of the report on upper and lower bounds](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf), the accompanying programs and the computation records.
+At 07:27:01 Beijing time on 16 December 2026 (15 December 2026, 23:27:01 UTC), I published [v0.1.0](https://github.com/zpzhou-io/beal-upper-lower-bounds/releases/tag/v0.1.0), the first release of this repository. It preserves [version 1.15 of the report](https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/beal-upper-lower-bounds.pdf), the accompanying programs and the computation records. The [archive notes](history/README.md#release-records) link to the GitHub records for 15–16 December.
 
 This account ends with the first release. The [commit history](https://github.com/zpzhou-io/beal-upper-lower-bounds/commits/master/) records subsequent revisions.
