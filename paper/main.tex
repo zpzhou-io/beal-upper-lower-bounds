@@ -2,12 +2,13 @@
 \usepackage[margin=2.5cm,headheight=16pt,headsep=14pt,footskip=30pt]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype,xurl,needspace}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array,microtype,xurl}
 \DeclareMicrotypeSet[expansion]{bodytext}{encoding=T1,family=rm*,size=normalsize}
 \UseMicrotypeSet[expansion]{bodytext}
 \usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,bookmarksnumbered=true]{hyperref}
 \hypersetup{pdftitle={An approach to Beal's conjecture via upper and lower bounds for generalized Fermat equations},pdfauthor={Zhong-Peng Zhou},pdfsubject={Number theory, research report},pdfkeywords={Beal's conjecture, generalized Fermat equation, height bounds, odd part, finite search}}
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem*{mainresult}{Main theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 
 \theoremstyle{definition}
@@ -15,6 +16,7 @@
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{1.5em}
 \widowpenalty=7000
+\displaywidowpenalty=10000
 \clubpenalty=7000
 \raggedbottom
 \newcommand{\Z}{\mathbb Z}
@@ -25,153 +27,227 @@
 \newcommand{\Lref}{\cite{lower}}
 \title[An approach to Beal's conjecture]{An approach to Beal's conjecture via upper and\\
 lower bounds for generalized Fermat equations\\[.6em]
-{\normalfont\normalsize\itshape Research report --- Work in progress}}
+{\normalfont\normalsize\itshape Research report --- Work in progress (v1.16)}}
 \author{Zhong-Peng Zhou}
 \email{zhouzhongpeng@westlake.edu.cn}
 \date{}
+\thanks{ChatGPT drafted this report under the author's direction and assisted in developing and checking the arguments and programs.
+The author's independent review is ongoing.}
 \subjclass[2020]{Primary 11D41, Secondary 11Y50}
 \keywords{Beal's conjecture, generalized Fermat equation, height bounds, odd part, finite search}
 \begin{document}
 \begin{abstract}
-We study an approach to Beal's conjecture through four families of generalized Fermat equations $x^r+y^s=z^p$.
-For primes $p\ge11$ we assume the exponent and valuation bounds and the global and local height estimates from our earlier work, which depend on inter-universal Teichm\"uller theory.
-Together with lower bounds for the odd part of $z$, these inputs exclude $121$ of the $126$ cases by comparison and local restrictions.
-Finite searches over the five remaining intervals returned no solutions.
-Under the reduction from our earlier work, this leaves the signatures $(3,5,7)$ and $(4,5,7)$.
-For $(4,5,7)$ we use Hilbert reciprocity to show that the algebra attached to a solution cannot be isomorphic to a particular octic field.
+We consider non-trivial primitive integer solutions of $x^r+y^s=z^p$ for $(r,s)\in\{(3,4),(3,5),(3,7),(4,5)\}$ and primes $p\ge11$.
+We assume the exponent, height and valuation bounds derived in our earlier work using inter-universal Teichm\"uller theory.
+Combining these bounds with lower bounds for the odd part of $z$ and restrictions on its prime divisors leaves only $(4,5,p)$ with $p=11,13,17,19,23$.
+Finite searches exclude these five cases.
+With the additional reduction from our earlier work, any counterexample to Beal's conjecture would therefore yield a solution of signature $(3,5,7)$ or $(4,5,7)$.
 \end{abstract}
 \maketitle
 
-\section{The four signatures}\label{sec:input}
-Beal's conjecture asserts that if
+\section{Introduction}\label{sec:input}
+
+For integers $r,s,t\ge2$, the \emph{generalized Fermat equation} of \emph{signature} $(r,s,t)$ is
 \[
- a^r+b^s=c^n,\qquad a,b,c\in\Z_{>0},\quad r,s,n\in\Z_{\ge3},
+ x^r+y^s=z^t,\qquad x,y,z\in\Z.
 \]
-then a prime divides all three bases.
+A solution is \emph{non-trivial} if $xyz\ne0$ and \emph{primitive} if $\gcd(x,y,z)=1$.
+In a primitive solution the three bases are pairwise coprime, since a prime dividing two of them must divide the third.
+Beal's conjecture asserts that there is no primitive solution in positive integers when $r,s,t\ge3$.
 
-This report continues the study of generalized Fermat equations in \cite{first,upper}.
-We use the reduction in \cite[Theorem~1.2 and Section~8.3]{upper} to reach four families.
-We follow the plan outlined there, combining the estimates in \Uref\ and \Lref\ and searching the remaining ranges.
-The argument here is independent of the approach in~\cite{O}.
+\subsection*{Reduction to four families}
+In~\cite{first,upper} we used explicit height bounds to restrict the possible signatures.
+Here we carry out the programme outlined after~\cite[Theorem~1.2]{upper}.
+We use the lower bounds in~\Lref\ to narrow the ranges allowed by~\Uref\ and search the remaining intervals.
 
-We call an integer solution \emph{primitive} if the three bases have greatest common divisor one, and \emph{non-trivial} if none is zero.
-The bases of a primitive solution are pairwise coprime.
-We allow both signs and write
+\begin{theorem}[{Consequence of~\cite[Theorem~1.2(2)]{upper}}]\label{thm:reduction-input}
+Let $(x,y,z)$ be a non-trivial primitive integer solution of
+\[
+ x^r+y^s=z^t,\qquad r,s,t\ge3.
+\]
+By replacing exponents by divisors, permuting the terms and adjusting signs, we can put this solution in the form
 \begin{equation}\label{eq:four}
- x^r+y^s=z^p,\qquad
- (r,s)\in\{(3,4),(3,5),(3,7),(4,5)\},\qquad
- |z|=2^a w,\quad w>0\text{ odd}.
+ x^r+y^s=z^p,\qquad (r,s)\in\{(3,4),(3,5),(3,7),(4,5)\},\qquad p\ge7\text{ prime}.
 \end{equation}
-We consider only non-trivial primitive solutions.
-Until Section~\ref{sec:beal}, $p\ge11$ is prime, so all three absolute bases exceed one by \cite[Lemma~1.2]{lower}.
-The quantity $w$ is exactly $z_2$ in \Uref.
-In particular, $w$ includes the entire power of $3$ dividing $z$.
+Here we have relabelled the bases and exponents, and the solution remains non-trivial and primitive.
+\end{theorem}
 
-\smallskip\noindent\textit{Inputs to the argument.}
-For all four families we use the bounds on exponents, heights and valuations in version~2 of \Uref.
-For $(4,5,p)$ we also assume the local inequalities \cite[(7)]{upper} with the curves, levels and allowed valuations used in the proof of \cite[Corollary~4.3]{upper}.
-These inputs depend on inter-universal Teichm\"uller theory and the computations in \Uref.
-The lower bounds for the odd part come from \Lref, version~14.11, and are independent of the height estimates.
-Theorem~\ref{thm:four} and Proposition~\ref{prop:reduction} are independent of the number field enumerations discussed in Section~\ref{sec:beal}.
+\begin{proof}
+For each exponent $m$, choose an odd prime divisor $d$ if possible, and take $d=4$ if $m$ is a power of two.
+Writing $u^m=(u^{m/d})^d$ preserves both the term and the prime divisors of its base, so the new solution is still primitive.
 
-\smallskip\noindent\textit{Status and use of ChatGPT.}
-The five searches are complete.
-The author's independent review of the full argument is ongoing.
-The author used ChatGPT extensively to explore ideas, develop and check arguments and code, and prepare this report.
+The reciprocals of the new exponents sum to less than $1$, since equality would require three cubes, contrary to Fermat's last theorem.
 
-\section{Comparison for prime exponents}\label{sec:compare}
-All logarithms are natural.
-For $C>0$ put
+If a base had absolute value $1$, the other two powers would have consecutive absolute values.
+The pair $1,2$ is impossible, and Mih\u{a}ilescu's theorem~\cite{Mih} leaves only $8,9$, whereas $9$ is not a power of exponent at least $3$.
+
+We may therefore apply~\cite[Theorem~1.2(2)]{upper}.
+Up to permutation, the new signature reduces to $(3,4,n)$, $(3,5,n)$, $(3,7,n)$ or $(4,5,n)$ for some $n\ge7$.
+Here each exponent in the reduced signature divides the corresponding exponent of the new solution.
+Since neither $4$ nor an odd prime has a proper divisor at least $3$, no further change of exponents is possible.
+In particular, $n$ is a prime $p\ge7$.
+
+Write the three terms as a signed sum equal to zero and put them in the indicated order.
+At most one exponent is even.
+If present, the fourth power belongs on the left, so we multiply the identity by $-1$ if necessary to give it a positive sign.
+All remaining sign changes can be absorbed into the bases of the odd powers.
+\end{proof}
+
+For example, the passage from $(8,11,3)$ to $(3,4,11)$ takes the form
 \[
- U(p,C)=\max\{m\in\Z_{>0}:m\text{ odd},\ p\log m<C\}.
+ x^8+y^{11}=z^3\qquad\Longrightarrow\qquad (-z)^3+(x^2)^4=(-y)^{11}.
 \]
-Table~\ref{tab:upper} gives the bounds from \cite[Propositions~6.3--6.5 and Corollary~4.3]{upper}.
-The last column bounds the exponent before we restrict it to primes.
-The four rows give $19,52,38,17$ primes, respectively, counting each prime separately for each signature.
-We use the odd-part comparison for $98$ cases and a valuation argument for $23$ cases of $(3,7,p)$ with $p>67$.
-The five remaining intervals are those searched in Section~\ref{sec:search}.
-The script \texttt{check\_bounds.py} verifies the comparisons below.
+
+Similarly, $x^3+y^4=z^{25}$ would give $x^3+y^4=(z^5)^5$, which is excluded by Siksek and Stoll~\cite[Theorem~1.1]{SS}.
+
+\subsection*{Upper and lower bounds}
+We first consider primes $p\ge11$ in~\eqref{eq:four}.
+Write
+\[
+ |z|=2^a w,\qquad a\in\Z_{\ge0},\qquad w>0\text{ odd}.
+\]
+The odd part $w$ of $z$, denoted by $z_2$ in~\Uref, includes the full power of $3$ dividing $z$.
+
+The height estimates in~\Uref\ give bounds of the form $p\log w<C$.
+For small $p$, the range $w<\exp(C/p)$ can be too large to search directly.
+For instance, in the case $(3,5,11)$, the inequality $11\log w<280.26$ from~\cite[Proposition~6.4]{upper} allows $58\,076\,946\,824$ positive odd integers.
+The largest is $116\,153\,893\,647$, whereas~\cite[Theorem~5.14]{lower} gives $w>2\cdot10^{12}$.
+Thus we can exclude this signature without a search.
+
+For $(4,5,11)$ the bounds in~\cite[Corollary~4.3]{upper} and~\cite[Theorem~7.12]{lower} leave $405\,357$ odd integers $5\,001\le w\le815\,713$.
+Using the height and valuation bounds of~\Uref, we perform a finite search over this range and find no non-trivial primitive solutions.
+
+\subsection*{Main result}
+We assume the bounds on exponents, valuations and heights in~\Uref\ (version~2), including the local inequalities used in Section~\ref{sec:inner}.
+These estimates depend on inter-universal Teichm\"uller theory and the computations in~\Uref.
+The lower bounds for $w$ come from~\Lref\ (version~14.11) and are independent of these estimates.
+
+\begin{mainresult}[Theorem~\ref{thm:four}]
+Under these assumptions, for every prime $p\ge11$ there are no non-trivial primitive integer solutions of any of the four equations
+\[
+ x^3+y^4=z^p,\qquad x^3+y^5=z^p,\qquad x^3+y^7=z^p,\qquad x^4+y^5=z^p.
+\]
+\end{mainresult}
+
+In Section~\ref{sec:compare} we compare the bounds for all $126$ signatures allowed by~\Uref.
+The bounds on $w$ exclude $98$ signatures, and a restriction on the prime divisors of $w$ excludes another $23$.
+For the remaining five, all of the form $(4,5,p)$, we carry out the finite searches described in Sections~\ref{sec:inner} and~\ref{sec:search}.
+A second run of each search reproduced the counts in~\eqref{eq:counts}.
+
+The application to Beal's conjecture in Section~\ref{sec:beal} also uses the reduction in~\cite[Theorem~1.2(2)]{upper} and the divisibility restrictions in~\cite[Section~8.3]{upper}.
+Under these hypotheses any counterexample would yield a solution of signature $(3,5,7)$ or $(4,5,7)$.
+Putz's field enumerations enter only in the subsequent discussion of these two signatures.
+The proofs in this report do not use any result from~\cite{O}.
+
+\section{Comparing the bounds for prime exponents}\label{sec:compare}
+
+Let $p\ge11$ be prime and let $w$ be the odd part of $z$ in~\eqref{eq:four}.
+By \cite[Propositions~6.3--6.5 and Corollary~4.3]{upper}, any non-trivial primitive solution satisfies
+\[
+ p\le P,\qquad p\log w<C,
+\]
+with the constants in Table~\ref{tab:upper}.
+All logarithms are natural.
 
 \begin{table}[ht]
-\caption{Strict upper bounds $C$ for $p\log w$.}\label{tab:upper}
+\caption{Upper bounds and the number of primes $11\le p\le P$.}\label{tab:upper}
 \centering
-\begin{tabular}{@{}lrrrr@{}}
+\small
+\begin{tabular}{@{}lrrrrrl@{}}
 \toprule
-$(r,s)$ & $p=11$ & $p=13$ & $p\ge17$ & Exponent bound\\
+&\multicolumn{3}{c}{$C$}&&&\\
+\cmidrule(lr){2-4}
+$(r,s)$ & $p=11$ & $p=13$ & $p\ge17$ & $P$ & Count & Primes searched\\
 \midrule
-$(3,4)$&251.106&219.591&216.369&87\\
-$(3,5)$&280.26&266.74&268.57&264\\
-$(3,7)$&213.499&194.148&172.213&184\\
-$(4,5)$&149.73&140.55&136.67&73\\
+$(3,4)$&251.106&219.591&216.369&87&19&none\\
+$(3,5)$&280.26&266.74&268.57&264&52&none\\
+$(3,7)$&213.499&194.148&172.213&184&38&none\\
+$(4,5)$&149.73&140.55&136.67&73&17&$11,13,17,19,23$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Needspace{8\baselineskip}
-The integer endpoints below can be checked using rational arithmetic.
-For $m=2^h u$ with $1\le u<2$, use $\log m=h\log2+\log u$.
-For $1\le v\le2$ put $t=(v-1)/(v+1)$.
-Summing the geometric series for the derivative of $\log((1+t)/(1-t))$ and integrating gives
-\begin{equation}\label{eq:log}
- 0\le\log v-2\sum_{j=0}^{22}\frac{t^{2j+1}}{2j+1}
- \le\frac{2t^{47}}{47(1-t^2)}.
-\end{equation}
-For every endpoint $U=U(p,C)$ computed from Table~\ref{tab:upper} this gives $p\log U<C<p\log(U+2)$.
+For $(3,4,p)$ and $(3,5,p)$ the upper bounds contradict the lower bounds in~\Lref.
+For $(3,7,p)$ we first restrict $p$ using a prime divisor of $w$.
+Only $(4,5,p)$ leaves intervals to search.
+
+For $C>0$ write $U(p,C)$ for the largest positive odd integer $U$ with $p\log U<C$.
+Thus $p\log U<C\le p\log(U+2)$.
+We verify these endpoints by rational arithmetic using~\eqref{eq:log} below.
 
 \begin{proposition}\label{prop:cubic}
-Under the upper bounds in Section~\ref{sec:input}, equation~\eqref{eq:four} has no non-trivial primitive solution for $r=3$.
+Assume the upper bounds in Section~\ref{sec:input}.
+For every prime $p\ge11$, the generalized Fermat equation has no non-trivial primitive integer solution of signature $(3,4,p)$, $(3,5,p)$ or $(3,7,p)$.
 \end{proposition}
 \begin{proof}
-For $(3,4,p)$, \cite[Proposition~6.3]{upper} gives $p\log w<251.106$ for every prime $p\ge11$.
-On the other hand, \cite[Theorem~3.4]{lower} gives $w>10^{10}$, whence
+Suppose that $(x,y,z)$ is such a solution.
+
+\smallskip\noindent\textit{The signature $(3,4,p)$.}
+Table~\ref{tab:upper} gives $p\log w<251.106$, whereas $w>10^{10}$ by~\cite[Theorem~3.4]{lower}.
+Thus
 \[
  p\log w>10p\log 10\ge110\log 10>251.106.
 \]
 
-For $(3,4,13)$ there is also a direct proof using neither bound.
-A non-trivial primitive solution of $x^3+y^4=z^{13}$ would give a non-trivial primitive solution $(a,b,c)=(y^2,x,z)$ of $a^2+b^3=c^{13}$.
-By \cite[Theorem~1.1]{Zhou13}, we would have $(a,b,c)=(\pm3,-2,1)$, which is impossible since $a=y^2$.
-
-For $(3,5)$ we have $p\le264$, hence $p\le263$ by primality.
-The maximum is $U(11,280.26)=116\,153\,893\,647$.
-This contradicts $w>2\cdot10^{12}$ from \cite[Theorem~5.14]{lower}.
-
-For $(3,7)$, some prime $q\ge5$ divides $w$ by \cite[Theorem~6.9]{lower}.
-By \cite[Theorem~6.1]{upper},
+\smallskip\noindent\textit{The signature $(3,5,p)$.}
+Since $p$ is prime and $p\le264$, we have $p\le263$.
+In this range, \cite[Theorem~5.14]{lower} gives $w>2\cdot10^{12}$.
+Yet $p\ge11$ and $C\le280.26$ give
 \[
- p\le v_q(y^7z^p)\le
+ w\le U(11,280.26)=116\,153\,893\,647<2\cdot10^{12}.
+\]
+
+\smallskip\noindent\textit{The signature $(3,7,p)$.}
+By \cite[Theorem~6.9]{lower}, some prime $q\ge5$ divides $w$.
+Since $q\mid z$ and $q\nmid y$, \cite[Theorem~6.1]{upper} gives
+\[
+ p\le p\,v_q(z)=v_q(y^7z^p)\le
  \begin{cases}
  69&q=5,7,\\
  68&q=11,13,\\
  41&q\ge17.
  \end{cases}
 \]
-Thus $p\le67$ since $p$ is prime.
-For $p=11,13$ the upper endpoints are $268\,671\,499$ and $3\,061\,639$, whereas $w>10^{10}3^{v_3(w)}$.
-For $p=17,19$ the upper endpoints are $25\,087$ and $8\,637$, whereas $w>10^6$.
+Thus $p\le67$ by primality, excluding $23$ of the $38$ primes in this family.
 
-For the remaining primes $23\le p\le67$, the upper endpoint is exactly the integer $B_p$ in the strict lower bound $w>B_p$ of \cite[Proposition~6.10]{lower}.
-Indeed, \eqref{eq:log} gives
+For $p=11,13$ the respective upper endpoints are $268\,671\,499$ and $3\,061\,639$, whereas \cite[Theorem~6.9]{lower} gives $w>10^{10}3^{v_3(w)}\ge10^{10}$.
+For $p=17,19$ the endpoints are $25\,087$ and $8\,637$, whereas the same theorem gives $w>10^6$.
+
+For the remaining primes, \cite[Proposition~6.10]{lower} gives $w>B_p$.
+As the table shows, $U(p,172.213)=B_p$ in every case.
+The strict lower bound is therefore decisive.
 \[
 \begin{array}{c|rrrrrrrrrrr}
 p&23&29&31&37&41&43&47&53&59&61&67\\ \hline
 U(p,172.213)&1785&379&257&105&65&53&39&25&17&15&13
 \end{array}
 \]
-For example, at $p=23$ the least odd integer above $1785$ is $1787$, and $23\log1787>172.213$.
+For instance, $p=23$ would require both $w>1785$ and $w\le1785$.
 \end{proof}
+
+\smallskip\noindent\textit{An alternative argument for $(3,4,13)$.}
+A non-trivial primitive solution of $x^3+y^4=z^{13}$ would give one of signature $(2,3,13)$ with coordinates $(y^2,x,z)$.
+By \cite[Theorem~1.1]{Zhou13} we would have $y^2=\pm3$, which is impossible.
 
 \begin{proposition}\label{prop:interval}
 Assume the upper bounds in Section~\ref{sec:input}.
-For $(r,s)=(4,5)$, every non-trivial primitive solution has $p\in\{11,13,17,19,23\}$ and $w$ in the corresponding interval in the third column of Table~\ref{tab:tail}.
+If $(x,y,z)$ is a non-trivial primitive integer solution of $x^4+y^5=z^p$ for a prime $p\ge11$, then $p\in\{11,13,17,19,23\}$ and $w$ lies in the corresponding interval in the third column of Table~\ref{tab:tail}.
 \end{proposition}
+\begin{proof}
+For $p\ge13$, \cite[Theorem~7.10]{lower} gives $w\ge227$, with $w>1000$ for $p=13$.
+If $p\ge29$, Table~\ref{tab:upper} gives $w\le U(29,136.67)=111<227$.
+For $p=11$, \cite[Theorem~7.12]{lower} gives $w\ge5001$.
+For each remaining prime the interval runs from the least odd integer allowed by the lower bound to $U(p,C)$.
+\end{proof}
 
 \begin{table}[ht]
-\caption{Odd $w$ in closed intervals, with step two.}\label{tab:tail}
+\caption{Intervals for $(4,5,p)$. Both endpoints are included.}\label{tab:tail}
 \centering
+\small
+\setlength{\tabcolsep}{5pt}
 \begin{tabular}{@{}rllrr@{}}
 \toprule
-$p$& Lower bound & By comparison & Number of $w$ & Interval searched\\
+$p$& Lower bound & Range from the bounds & Odd integers in this range & Interval searched\\
 \midrule
 11&$w\ge5001$&$[5001,815713]$&$405\,357$&$[5001,815713]$\\
 13&$w>1000$&$[1001,49589]$&$24\,295$&$[701,49589]$\\
@@ -179,39 +255,44 @@ $p$& Lower bound & By comparison & Number of $w$ & Interval searched\\
 19&$w\ge227$&$[227,1329]$&$552$&$[227,1329]$\\
 23&$w\ge227$&$[227,379]$&$77$&$[227,379]$\\
 \midrule
-\multicolumn{3}{l}{Total by comparison}&$431\,718$&\\
+\multicolumn{3}{l}{Total from the bounds}&$431\,718$&\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{proof}
-At $p=11$ use \cite[Theorem~7.12]{lower}.
-For $p\ge13$ use \cite[Theorem~7.10]{lower}.
-For $p\ge29$ we have $w\le U(29,136.67)=111<227$.
-For the five smaller primes Table~\ref{tab:upper} gives the upper endpoints in Table~\ref{tab:tail}.
-A closed interval $[l,h]$ with odd endpoints contains $(h-l)/2+1$ odd integers.
-\end{proof}
+For $p=13$ the search also covered the $150$ odd integers from $701$ to $999$.
+For $p=23$ the additional bound $(p-4)\log w<109$ in~\cite[Corollary~4.3]{upper} gives $w\le309$, but we searched through $379$.
 
-For $(4,5,p)$ the third column of Table~\ref{tab:tail} uses only the bounds on $w$ in Table~\ref{tab:upper} and \Lref.
-For $p=23$ the additional inequality $(p-4)\log w<109$ in \cite[Corollary~4.3]{upper} already gives $w\le309$.
-For $p=13$ the recorded search includes $150$ additional odd integers, from $701$ through $999$.
-We retain the actual search intervals in the last column.
+\smallskip\noindent\textit{Verification of the endpoints.}
+Write $m=2^h u$ with $1\le u<2$, so that $\log m=h\log 2+\log u$.
+For $1\le v\le2$ put $t=(v-1)/(v+1)$.
+Integrating the geometric series for $2/(1-t^2)$ from $0$ to $t$ gives
+\begin{equation}\label{eq:log}
+ 0\le\log v-2\sum_{j=0}^{22}\frac{t^{2j+1}}{2j+1}
+ \le\frac{2t^{47}}{47(1-t^2)}.
+\end{equation}
+Applying~\eqref{eq:log} to $v=2$ and $v=u$, \texttt{check\_bounds.py} verifies $p\log U<C<p\log(U+2)$ for all $126$ rows of \texttt{prime\_comparison.csv}.
 
-\section{From an odd part to finitely many integers}\label{sec:inner}
-We now consider $x^4+y^5=z^p$ with $p$ in Table~\ref{tab:tail}.
-We may take $x>0$ by symmetry.
-Write
+\smallskip\noindent\textit{The remaining searches.}
+Of the $126$ signatures in Table~\ref{tab:upper}, the bounds exclude $19+52+15+12=98$ and the valuation argument excludes another $23$.
+For $p=19$, the interval $227\le w\le1329$ contains $552$ odd integers.
+Only nine give rise to nonempty arithmetic progressions.
+The search over $56$ progressions required $163$ exact power tests and yielded no solution.
+Sections~\ref{sec:inner} and~\ref{sec:search} give the method and the counts for all five primes.
+
+\section{The finite search for \texorpdfstring{$(4,5,p)$}{(4,5,p)}}\label{sec:inner}
+Fix a prime $p$ and an odd integer $w$ in the corresponding search interval of Table~\ref{tab:tail}.
+For a putative non-trivial primitive solution of $x^4+y^5=z^p$, write
 \[
  z=\epsilon 2^a w,\qquad y=2^b t,\qquad
- \epsilon\in\{1,-1\},\qquad t\in\Z\text{ odd}.
+ \epsilon\in\{1,-1\},\qquad a,b\ge0,\qquad t\in\Z\text{ odd}.
 \]
-An interval for $w$ still allows infinitely many $z=\pm2^a w$.
-We first bound $a,b$ and $|t|$.
-We then explain how the search uses the prime divisors of each $w$ to shorten the resulting intervals.
+We take $x>0$ without loss of generality and consider both signs of $z$.
 
-\subsection*{Valuations and simultaneous bounds}
-Put $\nu_q=v_q(x^4 y^5 z^p)$.
-Exactly one of $x,y,z$ is even, and at most one is divisible by each odd prime.
+\subsection*{Initial bounds from valuations and heights}
+Write $v_q$ for the $q$-adic valuation normalized by $v_q(q)=1$, and put $\nu_q=v_q(x^4 y^5 z^p)$.
+Pairwise coprimality implies that at most one base is divisible by $q$.
+Exactly one base is even, by reduction modulo $2$.
 By \cite[Theorem~4.1(i)]{upper},
 \begin{equation}\label{eq:caps}
 \begin{array}{c|rrrrrr}
@@ -220,19 +301,36 @@ q&2&3&5&7&11,13&\ge17\\ \hline
 \end{array}
 \end{equation}
 Hence $ab=0$, $0\le a\le\lfloor234/p\rfloor$ and $0\le b\le46$.
-We test both signs of $z$.
-When $b>0$, the congruence $z^p\equiv x^4\equiv1\pmod{16}$ forces $z\equiv1\pmod{16}$, since raising to the odd power $p$ permutes the units.
+If $b>0$, then $z^p\equiv x^4\equiv1\pmod{16}$, so $z\equiv1\pmod{16}$ since raising to the odd power $p$ permutes the units.
 
-Let $D=\rad(w)=\prod_{q\mid w}q$, $u=5\log|t|$ and $v=p\log w$.
+The valuation bounds alone exclude many $w$.
+For example, $729=3^6$ lies in the interval $[227,1329]$ for $p=19$.
+For either sign of $z$ and every $a$ it would give $\nu_3\ge v_3(z^{19})=114>73$.
+
+To bound $|t|$ in terms of $w$, put
+\[
+ D=\rad(w)=\prod_{q\mid w}q,\qquad u=5\log|t|,\qquad v=p\log w.
+\]
 Theorem~4.1(ii) of \Uref\ gives
 \begin{equation}\label{eq:initial}
  \log|t|+v-4\log D<109,\qquad
  u+v<353,\qquad 5\log|y|+p\log|z|<516 .
 \end{equation}
-Indeed an odd $q$ dividing $t$ contributes $(5v_q(t)-4)\log q\ge v_q(t)\log q$ to $\sum_{q\ge3}(\nu_q-4)_+\log q$.
-The primes dividing $w$ contribute $v-4\log D$.
-The other inequalities follow from the bounds for $S_2(5)$ and $S_1(5)$, since the positive valuations of $y^5$ and $z^p$ are at least five.
-Corollary~4.3 of \Uref\ also gives the following simultaneous strict bounds.
+For the first inequality, an odd $q$ dividing $t$ contributes $(5v_q(t)-4)\log q\ge v_q(t)\log q$ to $\sum_{q\ge3}(\nu_q-4)_+\log q$.
+Here $(h)_+=\max\{h,0\}$, and the primes dividing $w$ contribute $v-4\log D$ in total.
+For the other two inequalities, every prime dividing $yz$ has $\nu_q\ge5$.
+Consequently,
+\[
+ u+v\le\sum_{\substack{q\ge3\\ \nu_q\ge5}}\nu_q\log q<353,\qquad
+ 5\log|y|+p\log|z|\le\sum_{\nu_q\ge5}\nu_q\log q<516.
+\]
+
+These bounds make the search finite.
+For fixed $p,w$, \eqref{eq:caps} bounds $a,b$ and~\eqref{eq:initial} gives $|t|<e^{109}D^4/w^p$.
+For each choice of $z$ and $y$ we need only test whether $z^p-y^5$ is a fourth power.
+
+\subsection*{Using the prime factorization of the odd part}
+We shorten the search using the following strict upper bounds from~\cite[Corollary~4.3]{upper}.
 \begin{equation}\label{eq:mixed}
 \begin{array}{c|rrrr}
 p&p\log|z|&v&u+3v&3u+v\\ \hline
@@ -241,70 +339,81 @@ p&p\log|z|&v&u+3v&3u+v\\ \hline
 17,19,23&222.52&136.67&427.46&847.25
 \end{array}
 \end{equation}
-Already \eqref{eq:caps}--\eqref{eq:mixed} give a finite region for each $w$.
-For example, for fixed $w,a,b$ the first inequality of \eqref{eq:initial} gives $|t|<e^{109}D^4/w^p$.
+We sharpen these bounds by substituting $v_q(z)=v_q(w)$ at each odd prime in the local inequalities~\cite[(7)]{upper} underlying~\eqref{eq:mixed}.
+We retain the curves, levels and valuation restrictions in the proof of~\cite[Corollary~4.3]{upper}.
 
-\subsection*{Using the known valuations of the last power}
-We use \cite[Corollaries~2.7 and 3.3, Lemmas~3.4 and 3.5, and the proof of Corollary~4.3]{upper} for each choice of the even power and a smallest absolute power.
-If $z<0$ then $|y|^5=x^4+|z|^p$, so $|y|^5$ cannot be smallest.
-For each remaining choice write the inequalities as
+We distinguish which of $x,y,z$ is even and which of $x^4,y^5,z^p$ has least absolute value.
+There are at most nine cases.
+If $z<0$, then $|y|^5=x^4+|z|^p$, so $|y|^5$ cannot be smallest.
+Fix one case.
+The inequalities in \cite[Corollaries~2.7 and 3.3, Lemmas~3.4 and 3.5, and the proof of Corollary~4.3]{upper} take the form
 \begin{equation}\label{eq:local}
  \sum_q f_{iq}(\alpha_q)\log q\le c_i,\qquad
  \alpha_q=(4v_q(x),5v_q(y),p v_q(z)).
 \end{equation}
-We may weaken strict bounds to non-strict ones.
-These inequalities include the height bound $\log|x^4 y^5 z^p|<2115$ and the size comparisons used in \Uref.
-For instance, the two largest absolute powers differ by the smallest and their ratio is at most two.
+Here we allow weak inequalities.
+We include $\log|x^4 y^5 z^p|<2115$ and the size comparisons of~\Uref.
+In particular, the two largest absolute powers differ by the smallest, so their ratio is at most two.
 
-Let $\mathcal A_q$ be the set of valuation triples in this calculation.
-Start with \eqref{eq:caps} and at most one nonzero entry, exactly one at $2$.
-The first two entries are multiples of $4$ and $5$, respectively.
+\smallskip\noindent\emph{Admissible valuations.}
+Let $\mathcal A_q$ be the following set of possible triples.
+The entries are nonnegative integers bounded by~\eqref{eq:caps}, at most one positive.
+The first two are multiples of $4$ and $5$, respectively.
 For $p=11,13$ the third is a multiple of $p$.
-The common table for $p\ge17$ allows zero and all integers from $17$ to the cap.
-The preliminary weights in \cite[proof of Corollary~4.3]{upper} give strict bounds on $(p\log|z|,v)$ of $(227,150)$, $(232,141)$ and $(234,137)$ in the three rows of \eqref{eq:mixed}, respectively.
-We discard a third entry if its product with $\log q$ reaches the first bound at $2$ or the second at an odd prime.
-The script \texttt{audit\_weights.py} checks these bounds and recomputes the local maxima for all $108$ weight vectors by rational arithmetic.
-For each odd prime $q$, retain only the triples in $\mathcal A_q$ with third coordinate $p v_q(w)$.
-At $2$ fix the last two entries to $5b,pa$ and allow every compatible first entry.
-An empty set excludes the choice.
-For each of the nine choices of even and smallest powers, take the four nonnegative weight vectors $(\lambda_i)_i$ used in \cite[proof of Corollary~4.3]{upper}, in the order of the columns of \eqref{eq:mixed}.
-Use $k=0,0,1,3$, respectively, and put
+The common table for $p\ge17$ allows zero and every integer from $17$ to the cap.
+
+The preliminary bounds for $(p\log|z|,v)$ in~\cite[proof of Corollary~4.3]{upper} are $(227,150)$, $(232,141)$ and $(234,137)$ for the three rows of~\eqref{eq:mixed}.
+An entry in the third coordinate times $\log q$ must be strictly below the first bound at $2$ and the second at odd primes.
+We use a lower estimate of $\log q$ in this test.
+At $2$ we require a positive entry for the even base and fix the last two entries to $5b,pa$.
+At odd $q$ we fix the third entry to $p v_q(w)$.
+An empty $\mathcal A_2$ excludes this choice, whereas an empty $\mathcal A_q$ at an odd prime excludes $w$ in all nine cases.
+
+\smallskip\noindent\emph{Bounding the odd part of $y$.}
+We reuse the nonnegative weights $(\lambda_i)_i$ of~\cite[proof of Corollary~4.3]{upper} for each bound in~\eqref{eq:mixed}.
+With $z$ fixed, only the term $ku$ depends on $y$.
+The first two vectors ($k=0$) test feasibility, and the last two ($k=1,3$) bound $u$.
+
+At each prime $q$ the valuations of $x$ and $y$ may still vary.
+Write $\alpha_y$ for the second coordinate of a triple $\alpha$, so that $ku=\sum_{q\ne2}k(\alpha_q)_y\log q$.
+To bound $ku$ we take the largest correction to the weighted local coefficient over the admissible triples,
 \[
  d_q=\max_{\alpha\in\mathcal A_q}
- \left(k\mathbf{1}_{q\ne2}\alpha_y-\sum_i\lambda_i f_{iq}(\alpha)\right),
+ \left(k\mathbf{1}_{q\ne2}\alpha_y-\sum_i\lambda_i f_{iq}(\alpha)\right).
 \]
-where $\alpha_y$ denotes the second coordinate.
-Multiplying \eqref{eq:local} by the weights and bounding the difference at each prime gives
+The actual triple belongs to $\mathcal A_q$, so its contribution to $ku$ is at most the weighted contribution in~\eqref{eq:local} plus $d_q\log q$.
+Summing gives
 \begin{equation}\label{eq:deficit}
  ku\le\sum_i\lambda_i c_i+\sum_q d_q\log q.
 \end{equation}
-For $q\ge521$ the local coefficients have stabilized since $q-1>\max(3\cdot53,12\cdot43)$ by \cite[Remark~3.5.1(ii)]{upper}.
-The preliminary restriction can only become stronger as $q$ increases.
-For each fixed third coordinate, the corresponding entry in the table at $521$ therefore bounds the local maximum at $q$ from above.
-For these vectors the calculation checks $d_q\le0$ for every allowed valuation in this range.
-We therefore omit the terms with $q\ge521$ and $q\nmid w$, retaining the actual $\log q$ for every $q\mid w$.
-This gives a finite upper bound in \eqref{eq:deficit}.
+A negative right-hand side excludes the case since $ku\ge0$.
+For $k=1,3$ we divide by $k$ and take the smaller bound on $u$, since both hold in the same case.
+We take the largest bound over surviving cases because we do not know which contains the solution.
 
-The three sets of weights in \texttt{4.3\_quartic\_quintic.json} correspond to $p=11$, $p=13$ and $p\ge17$.
-The local coefficients on the left of \eqref{eq:local} are rounded down to multiples of $10^{-5}$.
-All weights are nonnegative integer multiples of $10^{-6}$.
-Each product with $\log q$ on the right of \eqref{eq:deficit} uses an upper bound for the logarithm if the coefficient is nonnegative and a lower bound otherwise.
-For $k=0$ a negative right-hand side excludes the choice.
-For $k>0$ we obtain an upper bound for $u$.
-The admissible values of the third coordinate at an odd prime are common to all nine choices.
-Indeed, the parity restriction concerns only $2$, and the size comparisons change the coefficients of the inequalities, not the odd valuation triples.
-Thus an inadmissible value of $p v_q(w)$ at an odd prime rules out $w$ for every choice.
-For each choice we take the least bound for $u$ in \eqref{eq:deficit}, rounded up to a multiple of $10^{-3}$.
-We then take the greatest of these bounds over the surviving choices.
-For the exponential we round the argument upwards and take the next decimal number above its correctly rounded exponential before taking the integer part.
+For $q\ge521$ the coefficients have stabilized by~\cite[Remark~3.5.1(ii)]{upper}, since $q-1>\max(3\cdot53,12\cdot43)$.
+The preliminary restriction only tightens as $q$ increases.
+For a fixed third coordinate the maximum at $521$ therefore bounds $d_q$ from above.
+This maximum is nonpositive, and zero for third coordinate zero.
+Thus in~\eqref{eq:deficit} we can omit $q\ge521$ unless $q\mid w$, in which case we use the bound at $521$ multiplied by $\log q$.
 
-For $p=11,13$ we can discard many $w$ before factoring them.
+\smallskip\noindent\emph{Rounding.}
+There are $3\cdot9\cdot4=108$ weight vectors for the three rows of~\eqref{eq:mixed}, nine cases and four bounds.
+The script \texttt{audit\_weights.py} verifies the preliminary bounds and local maxima by rational arithmetic.
+Weights are multiples of $10^{-6}$ and the coefficients on the left of~\eqref{eq:local} are rounded down to multiples of $10^{-5}$.
+In~\eqref{eq:deficit} we use an upper estimate for $\log q$ if $d_q\ge0$ and a lower one otherwise.
+We round the bounds on $u$ up to multiples of $10^{-3}$.
+If the resulting bound is $H$, then $|t|^5\le e^H$.
+We round $H$ upwards, take the next decimal above the correctly rounded exponential and take the integer fifth root of its integer part.
+
+\subsection*{A preliminary test before factorization}
+For $p=11,13$ we first test divisibility by powers of small primes.
 Use the second weight vector, with $k=0$, and denote by $d_q(j)$ the maximum with $v_q(w)=j$ for odd $q$.
-Let $d_2^*$ be the maximum over all allowed states at $2$ for the chosen even power and set
+Let $d_2^*$ be the maximum over all allowed states at $2$ for the chosen even base and set
 \[
  c=\sum_i\lambda_i c_i+d_2^*\log 2+\sum_{3\le q<521}d_q(0)\log q.
 \]
-Choose $L>0$ with $d_q(j)\le-Lj$ for all allowed $j$ at $q\ge521$.
+For this vector the entries at $521$ are strictly negative for $j>0$.
+We can therefore choose $L>0$ with $d_q(j)\le-Lj$ for all allowed $j$ at $q\ge521$.
 A necessary condition is
 \begin{equation}\label{eq:skip}
  L\log w\le c+
@@ -312,13 +421,16 @@ A necessary condition is
  \max\{0,d_q(j)-d_q(0)+Lj\}\log q,
 \end{equation}
 where $q$ is prime and only allowed $j$ are used.
-Indeed, adding $L\log w$ to the right of \eqref{eq:deficit} gives a nonpositive contribution from the large primes.
+Indeed, add $L\log w$ to both sides of \eqref{eq:deficit} with $k=0$.
+Each prime $q\ge521$ then contributes at most zero on the right.
 For each small prime the displayed sum includes the positive part of the correction at its actual valuation.
 The additional terms are nonnegative.
-We discard $w$ only if every choice fails, then factor each remaining $w$ and use \eqref{eq:deficit}.
+We round the left side down and the right side up.
+We discard $w$ only if all cases fail this test.
+We then factor the remaining candidates and apply~\eqref{eq:deficit}.
 
 \subsection*{Enumeration and exact tests}
-Let $T$ be an integer upper bound for $|t|$ obtained from the preceding inequalities, with all rounding outwards.
+Let $T$ be the least of the integer upper bounds for $|t|$ obtained from~\eqref{eq:initial}, \eqref{eq:mixed} and~\eqref{eq:deficit}, with all rounding outwards.
 Put $Z=z^p$ and $V=(2^b T)^5$.
 There are two equivalent ways to find all solutions for the chosen $z,b$.
 \begin{enumerate}
@@ -331,22 +443,25 @@ Test whether $Z-(2^bt)^5$ is a fourth power.
 \end{equation}
 Test whether $Z-x^4$ is a signed fifth power.
 \end{enumerate}
-The congruence is equivalent to $v_2(Z-x^4)=5b$, including when $b=0$.
-For $b=0$ this specifies the parity of $x$.
+Both enumerations cover every solution.
+As in the proof of Theorem~\ref{thm:reduction-input}, $|x|\ge2$, so $x^4\ge16$ and $t$ lies in the first range.
+Also, $|y|^5\le V$ puts $x^4=Z-y^5$ in the second interval, and $v_2(Z-x^4)=5b$ gives precisely the congruence in~\eqref{eq:axis}.
+Thus we can choose the coordinate to enumerate by comparing the lengths of the resulting arithmetic progressions.
+
+For $b=0$ the congruence specifies the parity of $x$.
 For $b>0$ we start with the unique odd class modulo $2$.
 Each root class modulo $2^j$ splits into two candidate classes modulo $2^{j+1}$.
 For each candidate the fourth power is congruent to either $Z$ or $Z-2^j$ modulo $2^{j+1}$.
 We continue with the first set and, at $j=5b$, use the second set in \eqref{eq:axis}.
 For negative arguments the integer fifth root is rounded down, using
 $\lfloor\sqrt[5]{-m}\rfloor=-1-\lfloor\sqrt[5]{m-1}\rfloor$ for $m\ge1$.
-We use integer roots for the endpoints and the lengths of the progressions to choose which coordinate to enumerate.
-In both cases we verify the equation, $|x|,|y|,|z|\ge2$, the bound on $|t|$, the valuation of $y$ and $\gcd(y,z)=1$.
 
-Split the progressions into blocks of at most $2^{36}$ indices.
-Blocks of length at most $30$ are checked directly.
-In a longer block we first require the complementary integer to be a power modulo $64$ and modulo every prime $q<360$ congruent to $1$ modulo the required exponent $4$ or $5$.
+\smallskip\noindent\emph{Sieving a progression.}
+We check short blocks of indices directly.
+In longer blocks the complementary integer must be a power modulo $64$ and modulo each prime $q<360$ congruent to $1$ modulo the required exponent $4$ or $5$.
 Zero is included among the power residues.
-For two coprime products of moduli $m,n$, let $i$ be an index in a block of length $N$ starting at index zero.
+We combine two disjoint groups of these tests, with coprime products of moduli $m,n$.
+Index a block of length $N$ by $0\le i<N$.
 For each allowed pair of residues $u_0\bmod m$, $v_0\bmod n$ we take exactly
 \[
  i=u_0+mj,\quad 0\le i<N,\quad
@@ -354,129 +469,119 @@ For each allowed pair of residues $u_0\bmod m$, $v_0\bmod n$ we take exactly
 \]
 with the congruence vacuous if $n=1$.
 Each admissible index occurs once by the Chinese remainder theorem.
-We apply the other residue tests and check each survivor by exact integer arithmetic.
+We apply the remaining residue tests, which every genuine power passes.
+For each survivor we take the integer root and check the equation, $|x|,|y|,|z|\ge2$, $|t|\le T$, $v_2(y)=b$ and $\gcd(y,z)=1$ exactly.
 
-\section{The finite searches}\label{sec:search}
+\section{Search results for \texorpdfstring{$(4,5,p)$}{(4,5,p)}}\label{sec:search}
 
+We searched all $431\,718$ pairs $(p,w)$ required by Proposition~\ref{prop:interval} and the additional $150$ pairs for $p=13$ in Table~\ref{tab:tail}.
 
 \begin{computation}\label{comp:final}
-Take the five intervals in the third column of Table~\ref{tab:tail}.
-For each odd $w$ in the indicated interval and both signs of $z$, form the integer progressions of Section~\ref{sec:inner} over all admissible $a,b$.
-No index passes the final exact tests.
+For each of these $431\,868$ pairs, the search of Section~\ref{sec:inner} covers both signs of $z$ and all admissible $a,b$.
+No candidate passes the final exact tests.
 \end{computation}
 
 \begin{proof}[Verification]
-In the \texttt{replay/} directory, \texttt{ranges.py} and \texttt{jobs.py} implement the bounds and both enumerations of Section~\ref{sec:inner}.
-The file \texttt{sieve.cpp} implements the residue tests.
-On a block starting at offset $h$ of a progression $c+di$, the sieve uses the initial term $c+dh$ and step $d$.
-For the enumeration of $t$ it multiplies both by $2^b$ before reducing modulo each modulus.
-Thus the residue tests apply to the actual complementary power.
-The two products of moduli used in the Chinese remainder theorem are each at most $2\cdot10^7$.
-Their product and the block indices fit in signed $64$-bit integers.
-The final tests in \texttt{jobs.py} use arbitrary-precision integers.
-The runs used the height data of 9 December 2026 associated with \Uref.
-For each $p$ we record the number of odd parts giving at least one nonempty progression, the number of progressions, the number of indices passed to the exact tests and the number of solutions.
-All counts refer to the full intervals searched.
+We used the height data of 9 December 2026 associated with~\Uref.
+The third column counts the odd parts giving at least one nonempty progression.
+Each exact test corresponds to one index checked directly or surviving the sieve.
 \begin{equation}\label{eq:counts}
-\begin{array}{r|rrrr}
-p&\text{Odd parts giving progressions}&\text{Progressions}&\text{Exact tests}&\text{Solutions}\\ \hline
-11&3691&63\,597&110\,002&0\\
-13&841&13\,396&18\,794&0\\
-17&96&1\,174&1\,294&0\\
-19&9&56&163&0\\
-23&0&0&0&0\\ \hline
-\text{Total}&4637&78\,223&130\,253&0
+\begin{array}{r|rrrrr}
+p&w\text{ searched}&w\text{ giving progressions}&\text{Progressions}&\text{Exact tests}&\text{Solutions}\\ \hline
+11&405\,357&3\,691&63\,597&110\,002&0\\
+13&24\,445&841&13\,396&18\,794&0\\
+17&1\,437&96&1\,174&1\,294&0\\
+19&552&9&56&163&0\\
+23&77&0&0&0&0\\ \hline
+\text{Total}&431\,868&4\,637&78\,223&130\,253&0
 \end{array}
 \end{equation}
-For $p=23$ none of the $77$ odd parts gives a nonempty progression.
-For $p=13$ restricting to $w\ge1001$ gives $693$ odd parts with nonempty progressions and $9822$ progressions.
-The $18\,794$ exact tests in \eqref{eq:counts} refer to the larger interval starting at $701$.
+For $p=13$ the required interval $[1001,49589]$ accounts for $693$ odd parts with nonempty progressions and $9\,822$ progressions.
+The $18\,794$ exact tests include the additional odd parts from $701$ to $999$.
+For $p=23$ none of the $77$ odd parts yields a nonempty progression, so no exact test is needed.
 
-For each progression of length $N$ the program records completed intervals of indices in $[0,N-1]$.
-If the residue tests return more than $128$ indices, we discard the partial list and process both halves of the block.
-Only after a block returns do we merge its interval with adjacent completed intervals, rejecting overlaps.
-We count a progression as complete only when the union covers $[0,N-1]$.
-In the descending search we exclude an odd part only when no progression remains unfinished and no solution has been returned.
+\smallskip\noindent\emph{Coverage.}
+The program records a block only after processing it, merging adjacent intervals and rejecting overlaps.
+If the sieve returns more candidates than the buffer can hold, the program discards the partial list and processes both halves of the block separately.
+For a progression of length $N$ the completed intervals must cover $[0,N-1]$.
+An odd part that passes the preliminary filters is excluded only when all its progressions are complete and none has yielded a solution.
+The five search records cover the last column of Table~\ref{tab:tail} without gaps.
 
-The five final records give precisely the intervals in the last column of Table~\ref{tab:tail}, with no gaps or solutions.
-At $p=11$ the first run stopped before any nonempty progression occurred.
-At $p=13$ the first run completed every odd part above $899$, already covering the required interval.
-For each of the other three primes a single run sufficed.
-Thus no progression needed for the assertion was split between runs.
-
-The original records contain aggregate counts and source identifiers, without individual survivors or a digest of the original executable.
-The command \texttt{check\_records.py -{}-rebuild} reconstructed the weights and progressions, matching the recorded counts and total lengths.
-We also used \texttt{replay\_tail.py} to repeat all five searches from fresh checkpoints with the same source code and a newly compiled sieve.
-The runs reproduced every entry of \eqref{eq:counts}, including the exact tests, with no unfinished work.
+\smallskip\noindent\emph{Reproduction.}
+The \href{https://github.com/zpzhou-io/beal-upper-lower-bounds/tree/6f4d1377e96df52d5b0cf2887b480199563d9c2f}{archived programs and search records} include aggregate counts and source identifiers.
+The original records contain neither a list of survivors nor a digest of the executable.
+Rebuilding the progressions gave the recorded counts and total lengths.
+We reran all five searches with a newly compiled sieve and empty checkpoints and recovered every entry in~\eqref{eq:counts}.
+These archived reruns took about $141$ seconds in total on Linux with up to seven worker threads.
+See \href{https://github.com/zpzhou-io/beal-upper-lower-bounds/blob/6f4d1377e96df52d5b0cf2887b480199563d9c2f/CHECKS.md}{\texttt{CHECKS.md}} for instructions.
 \end{proof}
 
-\Needspace{13\baselineskip}
 \begin{theorem}\label{thm:four}
-Assume the bounds on exponents, heights and valuations in Section~\ref{sec:input}, including the local inequalities and valuation restrictions used in Section~\ref{sec:inner}.
-Then none of the four signatures in \eqref{eq:four} admits a non-trivial primitive solution for any prime $p\ge11$.
+Assume the estimates of~\Uref\ specified in Section~\ref{sec:input}, including the local inequalities of Section~\ref{sec:inner}.
+For every prime $p\ge11$, the generalized Fermat equation has no non-trivial primitive integer solution of signature
+\[
+ (3,4,p),\qquad (3,5,p),\qquad (3,7,p)\quad\text{or}\quad (4,5,p).
+\]
 \end{theorem}
 \begin{proof}
-Proposition~\ref{prop:cubic} treats the three signatures with a cube.
-For $(4,5,p)$, Proposition~\ref{prop:interval} puts $w$ in one of the five intervals covered by Computation~\ref{comp:final}.
-For the actual even power and a smallest absolute power, the valuations of a putative solution occur among the allowed triples in \eqref{eq:deficit}.
-Thus its signed value of $t$ satisfies the bound $|t|\le T$.
-It supplies either an index in the enumeration of $t$ or an index satisfying \eqref{eq:axis}.
-Its complementary power passes every residue test and the exact tests, contrary to Computation~\ref{comp:final}.
+Proposition~\ref{prop:cubic} excludes $(3,4,p)$, $(3,5,p)$ and $(3,7,p)$.
+Suppose that $x^4+y^5=z^p$ has a non-trivial primitive solution.
+Replacing $x$ by $-x$ if necessary, take $x>0$.
+By Proposition~\ref{prop:interval}, the pair $(p,w)$ occurs in Computation~\ref{comp:final}.
+
+Choose the case in Section~\ref{sec:inner} corresponding to the even base and a term of least absolute value.
+The actual valuations are admissible in this case, so the bounds of Section~\ref{sec:inner} give $|t|\le T$ for $t=y/2^b$.
+By the argument following~\eqref{eq:axis}, either enumeration must therefore include the solution.
+It would pass every congruence and exact power test, contrary to Computation~\ref{comp:final}.
 \end{proof}
 
-\section{The remaining cases at exponent seven}\label{sec:beal}
+\section{Reduction to the signatures \texorpdfstring{$(3,5,7)$ and $(4,5,7)$}{(3,5,7) and (4,5,7)}}\label{sec:beal}
+
+We now return to the four families in~\eqref{eq:four} and consider the prime $p=7$.
 
 \begin{proposition}\label{prop:reduction}
-Assume the hypotheses of Theorem~\ref{thm:four} and the reduction of \cite[Theorem~1.2(2) and Section~8.3]{upper}, including the divisibility restrictions on the exponents.
-Any counterexample to Beal's conjecture gives a non-trivial primitive integer solution of one of
+Assume the hypotheses of Theorem~\ref{thm:four} as well as the reduction and divisibility restrictions in~\cite[Theorem~1.2(2) and Section~8.3]{upper}.
+Any counterexample to Beal's conjecture gives a non-trivial primitive integer solution of one of the equations
 \begin{equation}\label{eq:seven}
  x^3+y^5=z^7,\qquad x^4+y^5=z^7 .
 \end{equation}
 \end{proposition}
 \begin{proof}
-A counterexample is primitive.
-If one base is one, the two larger powers must be consecutive.
-Mih\u{a}ilescu's theorem~\cite{Mih} gives $8$ and $9$, whereas $9$ has no representation with exponent at least three.
-Fermat's last theorem excludes $(3,3,3)$.
-For all remaining triples $1/r+1/s+1/n<1$.
-The reduction in \Uref\ now gives one of $(3,4,n),(3,5,n),(3,7,n),(4,5,n)$ with $n\ge7$, up to permutation.
-We also use the fact proved in \cite[Section~8.3]{upper} that each of $3,4,5,7$ divides at most one of the three exponents.
-This remains true on replacing exponents by divisors.
-
-In both reductions below the final triple has at most one even exponent.
-We can therefore put the powers in the desired order by multiplying the equation by $-1$ if necessary and absorbing signs in the odd powers.
-Raising a base to a positive integer power preserves primitivity and nonzero bases.
-
-If a prime $p\ge11$ divides $n$, the last base becomes $z^{n/p}$ up to the sign required by the rearrangement.
-Its odd part is $w^{n/p}$.
-The two bounds must both be applied to this new base.
-Theorem~\ref{thm:four} excludes the resulting signature.
-
-Otherwise some $d\in\{3,4,5,7\}$ divides $n$, since $n\ge7$.
-Replacing $n$ by $d$ gives three distinct exponents from this set.
-The four possibilities are
+By Theorem~\ref{thm:reduction-input}, a counterexample gives a solution of~\eqref{eq:four} for some prime $p\ge7$.
+Theorem~\ref{thm:four} excludes $p\ge11$, so $p=7$ and the possible signatures are
 \[
- (3,4,5),\quad (3,4,7),\quad (3,5,7),\quad (4,5,7).
+ (3,4,7),\qquad (3,5,7),\qquad (3,7,7),\qquad (4,5,7).
 \]
-Siksek and Stoll~\cite[Theorem~1.1]{SS} exclude $(3,4,5)$.
-In particular, $(3,4,25)$ is covered by taking $d=5$ and the new base $z^5$.
-For $(3,4,7)$ write the fourth power as $(y^2)^2$.
-By Poonen, Schaefer and Stoll~\cite[Theorem~1.1]{PSS}, the possible absolute values of the square base in a non-trivial primitive solution of signature $(2,3,7)$ are
+The argument in~\cite[Section~8.3]{upper} excludes $(3,7,7)$, since two exponents cannot both be divisible by $7$.
+
+If the signature were $(3,4,7)$, the triple $(y^2,x,z)$ would be a non-trivial primitive solution of signature $(2,3,7)$.
+By Poonen, Schaefer and Stoll~\cite[Theorem~1.1]{PSS}, the absolute value of the first coordinate must be one of
 \[
- 3,\quad71,\quad2\,213\,459,\quad15\,312\,283,\quad21\,063\,928 .
+ 3,\quad71,\quad2\,213\,459,\quad15\,312\,283,\quad21\,063\,928.
 \]
-Modulo $16$ these are $3,7,3,11,8$, respectively, so none is a square.
-This leaves exactly the two signatures in \eqref{eq:seven} to consider.
+Their residues modulo $16$ are $3,7,3,11,8$, respectively, whereas a square has residue $0,1,4$ or $9$.
+This excludes $(3,4,7)$ and leaves the two equations in~\eqref{eq:seven}.
 \end{proof}
 
-\Needspace{29\baselineskip}
-\subsection*{A necessary condition for the second signature}
-For a non-trivial primitive integer solution of $x^4+y^5=z^7$ put $(X,Y,Z)=(y,x^2,z)$.
-Thus
+\subsection*{The two remaining signatures}
+The comparison of bounds and the finite searches lead to Proposition~\ref{prop:reduction}.
+To go further, we need separate results for the two equations in~\eqref{eq:seven}.
+
+\smallskip\noindent\textit{The signature $(3,5,7)$.}
+Chocian~\cite[Theorem~1.1]{C} excludes non-trivial primitive integer solutions of $x^3+y^5=z^7$.
+The irreducible case of his proof~\cite[Section~6]{C} uses Putz's enumeration of degree-seven fields~\cite[Theorem~3.50]{P}.
+
+\smallskip\noindent\textit{The signature $(4,5,7)$.}
+A non-trivial primitive integer solution of $x^4+y^5=z^7$ gives a non-trivial primitive solution $(X,Y,Z)=(y,x^2,z)$ of signature $(5,2,7)$.
+Write
 \begin{equation}\label{eq:sol}
  X^5+Y^2=Z^7,\qquad \eta=X^5/Z^7,\qquad 1-\eta=Y^2/Z^7 .
 \end{equation}
-In particular $\eta\ne0,1$.
+Thus $\eta\ne0,1$.
+There are two steps in this argument.
+First we use the square condition $Y=x^2$ to show that the algebra attached to~\eqref{eq:sol} cannot be a certain field $L_8$.
+We then explain the classification result that would force the algebra to be $L_8$.
+
 Following Putz~\cite[Section~4.1]{P} and Jaswal~\cite[(1.2)--(1.6)]{J}, set
 \begin{align*}
  \psi(T)&=25T^3+20T^2+14T+14,\qquad
@@ -484,7 +589,7 @@ Following Putz~\cite[Section~4.1]{P} and Jaswal~\cite[(1.2)--(1.6)]{J}, set
  f_t(T)&=4T^5\psi(T)-t(4T-1),\qquad
  A_\eta=\Q[T]/(f_\eta).
 \end{align*}
-Let $L_8=\Q[a]$ where $a$ is a root of
+Let $L_8=\Q[a]$, where $a$ is a root of
 \[
  h(T)=T^8+4T^7-28T^6-168T^5-140T^4+560T^3+840T^2-480T-940.
 \]
@@ -498,34 +603,25 @@ It satisfies
 \]
 \end{proposition}
 \begin{proof}
-We give a direct proof in Appendix~\ref{app:proof}.
-The local properties also appear in \cite[Lemma~4.4 and Propositions~4.5 and 4.11]{P}.
-Jaswal~\cite[Theorem~1.1]{J} proves the non-isomorphism for arbitrary $Y$ in \eqref{eq:sol}.
-Here the condition $Y=x^2$ allows us to apply Hilbert reciprocity directly in $L_8$.
+See Appendix~\ref{app:proof}, where we use $Y=x^2$ to apply Hilbert reciprocity in $L_8$.
 \end{proof}
 
-\subsection*{What remains after the reduction}
-Under the hypotheses of Proposition~\ref{prop:reduction}, it suffices to exclude non-trivial primitive integer solutions of the two equations in \eqref{eq:seven}.
+The local properties of $A_\eta$ also appear in~\cite[Lemma~4.4 and Propositions~4.5 and 4.11]{P}.
+Jaswal~\cite[Theorem~1.1]{J} proves the non-isomorphism without the square condition on $Y$ in~\eqref{eq:sol}.
 
-For $(3,5,7)$, Chocian~\cite[Theorem~1.1]{C} excludes non-trivial primitive integer solutions.
-His proof in the irreducible case~\cite[Section~6]{C} uses Putz's enumeration of degree-seven fields~\cite[Theorem~3.50]{P}.
-
-For $(4,5,7)$, recall that $Y=x^2$ in \eqref{eq:sol}.
+\smallskip\noindent\textit{The classification used for $(4,5,7)$.}
 Putz~\cite[Theorem~4.33]{P} states that $A_\eta\simeq L_8$ for every non-trivial primitive integer solution of $X^5+Y^2=Z^7$.
-The primitive field case uses the degree-eight Hunter searches in \cite[Theorems~3.44 and 4.32]{P}.
-Jaswal~\cite[Theorem~1.2]{J} takes this classification as a hypothesis.
-For our application, it suffices to assume the classification when $Y$ is a square.
-Under this assumption, the resulting isomorphism $A_\eta\simeq L_8$ contradicts Proposition~\ref{prop:fibre}.
+In the primitive field case the proof uses the degree-eight Hunter searches of~\cite[Theorems~3.44 and 4.32]{P}.
+Jaswal~\cite[Theorem~1.2]{J} takes the classification as a hypothesis.
+Assuming the classification for square $Y$ alone, a solution with $Y=x^2$ would give $A_\eta\simeq L_8$, contrary to Proposition~\ref{prop:fibre}.
 
-Propositions~\ref{prop:reduction} and~\ref{prop:fibre} are independent of the number field enumerations in Putz's thesis.
+Propositions~\ref{prop:reduction} and~\ref{prop:fibre} are independent of the degree-seven and degree-eight field enumerations in Putz's thesis.
 We have not yet completed an independent verification of these enumerations.
 
-\clearpage
 \appendix
 \section{The octic algebra for a fourth power}\label{app:proof}
-We prove Proposition~\ref{prop:fibre} directly.
-The first step applies to all non-trivial primitive integer solutions of \eqref{eq:sol}.
-The square condition enters in the second step.
+We first determine the local properties of $A_\eta$ for any non-trivial primitive integer solution of~\eqref{eq:sol}.
+We then use $Y=x^2$ to show that an isomorphism $A_\eta\simeq L_8$ would contradict Hilbert reciprocity.
 The exact arithmetic in this appendix can be checked with \texttt{paper/check\_octic.py}.
 
 \subsection*{The algebra and its ramification}
@@ -592,8 +688,11 @@ If $\theta$ is integral and $q\nmid Z$, its reduction cannot be $1/4$.
 Now \eqref{eq:g} gives $v(\beta)=v(Y)$, which is even since $Y=x^2$.
 
 \subsection*{A test element for Hilbert reciprocity}
-We need a test element that is a square at the exceptional places and has odd valuation at a controlled set of primes.
-To avoid having to specify the isomorphism $A_\eta\simeq K$, we select all primes of a given residue degree over each of $3,11,197$.
+To contradict Hilbert reciprocity, we seek $\delta\in K^\times$ for which $\prod_v(\delta,\beta)_v=-1$.
+We choose $\delta$ to be a square at the real places and above $2,5,7$.
+At all other finite places $v(\beta)$ is even, so only primes where $v(\delta)$ is odd can contribute a nontrivial symbol.
+Over each of $3,11,197$ we select \emph{all} primes of one residue degree, so that their product of symbols is independent of the choice of isomorphism $A_\eta\simeq K$.
+
 Define $\delta=D(a)/410$ and $u=1+a/2+3a^3+a^4+a^5/4$, where
 \begin{align*}
 D(T)={}&-231T^7-1706T^6+1471T^5+57915T^4\\
@@ -646,21 +745,19 @@ The gcd column selects exactly the primes dividing $\delta$, since $410$ is a un
 The norm forces valuation one at the indicated primes over $3$ and $197$.
 At $11$ the two positive valuations sum to four.
 The roots $4,5$ of $h$ modulo $11$ lift to $59,93$ modulo $121$, where $D$ has residues $0,44$, respectively.
-Thus the valuations are three and one.
+The second valuation is therefore one, and the first is three.
 
 \subsection*{Splitting at the three primes}
-At $q=3,11,197$ the algebra defined by $f_\eta$ over $\Q_q$ must have the local degrees in the $h$ column.
-We recover the restrictions at these primes in \cite[Theorem~4.34(ii), (v), (vi)]{P} directly from the assumed isomorphism.
-
+For $q=3,11,197$, the isomorphism $A_\eta\simeq K$ forces the local degrees of $f_\eta$ over $\Q_q$ to agree with the $h$ column.
+We derive the restrictions of~\cite[Theorem~4.34(ii), (v), (vi)]{P} directly from this condition.
 
 \smallskip\noindent\textit{If $q\mid Y$}, then $f_\eta\equiv g^2\bmod q$.
 Every irreducible factor of this reduction has degree dividing at least one local degree.
 Indeed the leading coefficient is a unit, so all the roots are integral, and their reductions give all roots of the reduced polynomial.
 The last column of the table rules out all three primes.
 
-\Needspace{6\baselineskip}
 \smallskip\noindent\textit{If $q\mid X$}, then $f_\eta\equiv4T^5\psi(T)\bmod q$.
-At $3$ and $11$ the simple irreducible cubic lifts to an irreducible cubic over $\Q_q$, whereas neither row has a factor of degree three.
+At $3$ and $11$ the simple irreducible cubic lifts to an irreducible cubic over $\Q_q$, whereas the $h$ column contains no degree three at either prime.
 At $197$ substitute $T=XU$ and divide by $X^5$.
 The reduction is $56U^5+Z^{-7}$.
 It has a simple irreducible factor of degree four, since the fifth power map on $\F_{197}^{\times}$ is bijective and $197$ has order four modulo five.
@@ -709,11 +806,10 @@ where $\chi_v$ denotes the quadratic character of the residue field.
 Indeed, after removing squares from each argument, the second is a unit.
 Two units give symbol $+1$ and pairing a uniformizer with a unit gives its residue character.
 
-For each of $3,11,197$, the primes dividing $\delta$ comprise \emph{all} primes of the indicated degree.
-The calculation is consequently independent of how the isomorphism matches individual primes of equal degree.
+Over $3,11,197$ the primes with $v(\delta)$ odd are precisely those of degrees $6,1,2$, respectively.
 At $11$ and $197$ the values of $\beta$ are units by \eqref{eq:g} and the splitting tests.
-At the selected prime over $3$, we saw that $\beta$ is a square.
-The only potentially nontrivial factors therefore have products
+At the selected prime over $3$, $\beta$ is a square.
+The local computations now give the following products.
 \[
 \begin{array}{ccl}
 \toprule
@@ -727,8 +823,6 @@ q&\text{selected degrees}&\prod_{v\mid q}(\delta,\beta)_v\\
 \]
 This gives $\prod_v(\delta,\beta)_v=-1$, contrary to Hilbert reciprocity~\cite[Chapter~V, Example~5.4]{Milne}.
 This proves Proposition~\ref{prop:fibre}.\hfill$\square$
-
-\clearpage
 
 \begin{thebibliography}{99}
 \raggedright
