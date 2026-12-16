@@ -1,6 +1,6 @@
 # Five searches for $(4,5,p)$
 
-[Report §4](../../beal-upper-lower-bounds.pdf#page=6) · [Checks](../../CHECKS.md) · [Research history](../../RESEARCH_HISTORY.md) · [Chinese version](../../RESEARCH_HISTORY_ZH.md)
+[Report §4](../../beal-upper-lower-bounds.pdf#page=7) · [Checks](../../CHECKS.md) · [Research history](../../RESEARCH_HISTORY.md) · [Chinese version](../../RESEARCH_HISTORY_ZH.md)
 
 **All five recorded intervals were completed with no hits and no open jobs.** Each interval includes both endpoints, only odd $w$, and both signs of $z$, where $|z|=2^a w$. Select an exponent to read the corresponding original JSON file.
 
